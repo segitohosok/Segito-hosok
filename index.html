@@ -313,4 +313,7 @@ if(a>=MAXL&&b<MAXL){k.coins+=1000;m+=" · 👑 Mester! 🪙 +1000";if(!k.owned.i
 return m}
 autoBackup();
 R();
+</script><script>
+(()=>{const c=document.createElement("canvas");c.width=c.height=512;const x=c.getContext("2d");x.fillStyle="#fff6dc";x.fillRect(0,0,512,512);x.beginPath();x.arc(256,256,190,0,7);x.fillStyle="#f2a900";x.fill();x.lineWidth=24;x.strokeStyle="#e8573c";x.stroke();x.fillStyle="#fff";x.beginPath();for(let i=0;i<10;i++){const r=i%2?60:140,a=i*Math.PI/5-Math.PI/2;x.lineTo(256+r*Math.cos(a),256+r*Math.sin(a))}x.fill();const u=c.toDataURL("image/png");["icon","apple-touch-icon"].forEach(r=>{const l=document.createElement("link");l.rel=r;l.href=u;document.head.appendChild(l)});fetch("manifest.json").then(r=>r.json()).then(m=>{m.icons=[{src:u,sizes:"512x512",type:"image/png"}];const b=new Blob([JSON.stringify(m)],{type:"application/json"});document.querySelector('link[rel="manifest"]').href=URL.createObjectURL(b)})})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
