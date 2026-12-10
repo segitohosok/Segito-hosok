@@ -2,8 +2,17 @@
   "name": "Segítő Hősök",
   "short_name": "Segítő Hősök",
   "description": "Ingyenes családi játék: a gyerekek a valódi segítségért XP-t, érmét és kis társakat kapnak.",
-  "start_url": "./index.html",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#fff6dc",
-  "theme_color": "#f2a900"
+  "theme_color": "#f2a900",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
