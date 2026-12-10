@@ -123,7 +123,7 @@ if(draft){a.innerHTML=creator();return}
 const k=K(),tot=Object.values(k.xp).reduce((a,b)=>a+b,0);
 let h=`<div class="top">${S.kids.map((x,i)=>`<button class="${i==S.cur?"on":""}" onclick="S.cur=${i};save();R()">${av(x,22)}${x.name}</button>`).join("")}<button onclick="newDraft();R()">＋</button></div>`;
 if(tab=="home"){
-h+=`<div class="card row">${av(k,110)}${petv(k)}<div class="g"><h2>${k.name}</h2><div class="mut">${htitle(hlv(k))} · hős szint ${hlv(k)} · 🌟 +${Math.min(10,hlv(k))} érme naponta</div><div class="row" style="margin-top:6px;flex-wrap:wrap"><span class="chip">⭐ ${tot} XP</span><span class="chip">🪙 ${k.coins}</span><span class="chip">🎁 ${Math.floor((k.tm%150)/15)}/10</span></div></div></div>`;
+h+=`<div class="card row">${av(k,110)}${petv(k)}<div class="g"><h2>${k.name}</h2><div style="font-weight:800;font-size:18px;color:var(--acc2)">👑 ${htitle(hlv(k))}</div><div class="mut">Hős szint ${hlv(k)} · 🌟 +${Math.min(10,hlv(k))} érme naponta</div><div class="row" style="margin-top:6px;flex-wrap:wrap"><span class="chip">⭐ ${tot} XP</span><span class="chip">🪙 ${k.coins}</span><span class="chip">🎁 ${Math.floor((k.tm%150)/15)}/10</span></div></div></div>`;
 h+=`<button class="alt" style="width:100%;margin-top:6px" onclick="tab='help';R()">📖 Hogyan működik?</button>`;
 h+=promoBanner(k);
 if(k.news.length)h+=`<div class="card" style="border-color:var(--acc)">${k.news.map(n=>`<div>${n}</div>`).join("")}<button style="margin-top:8px" onclick="K().news=[];save();R()">Szuper!</button></div>`;
