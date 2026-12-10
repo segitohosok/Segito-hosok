@@ -5,13 +5,5 @@
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#fff6dc",
-  "theme_color": "#f2a900",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "theme_color": "#f2a900"
 }
