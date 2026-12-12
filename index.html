@@ -126,7 +126,7 @@ ${d.eid?"":`<input id="nm" maxlength="24" placeholder="Hős neve" value="${esc(d
 ${d.eid?wardrobe():""}
 ${d.eid?`<button style="width:100%" onclick="saveLook()">Mentés</button><button class="alt" style="width:100%;margin-top:8px" onclick="draft=null;R()">Mégsem</button>`:`<button style="width:100%" onclick="mk()">Indulhat a kaland!</button>${S.kids.length?`<button class="alt" style="width:100%;margin-top:8px" onclick="draft=null;R()">Mégsem</button>`:""}`}`}
 function wardrobe(){const k=fk(draft.eid);return`<div class="card"><h3 style="margin-bottom:8px">👕 Ruhatár</h3>${k.owned.length?`<div class="grid">${k.owned.map(id=>{const it=SHOP.find(x=>x.id==id),on=k.eq.includes(id);return`<button class="alt ${on?"on":""}" onclick="eqp('${id}')"><div style="font-size:30px">${it.e}</div>${it.n}<div class="mut">${on?"Viseled":"Felveszem"}</div></button>`}).join("")}</div>`:`<p class="mut">Még üres. Nézz be a boltba!</p>`}</div>`}
-const BOSS=[["Tűzanya","#d9482b","🔥"],["Jéganya","#3d9bd9","❄️"],["Erdőanya","#3f9e55","🍃"]];
+const BOSS=[["Tüzes","#d9482b","🔥"],["Jeges","#3d9bd9","❄️"],["Erdei","#3f9e55","🍃"]];
 const BHP=200,BMIN=50,BWIN=300,bdmg=m=>({5:3,15:10,30:20,60:40}[m]||Math.round(m*2/3));
 function boss(){const w=wk(Date.now());if(!S.boss||S.boss.wk!=w){S.boss={wk:w,n:S.boss?S.boss.n+1:0,dmg:{},log:[],won:false};save()}return S.boss}
 const bmax=()=>BHP*Math.max(1,S.kids.length),btot=b=>Object.values(b.dmg).reduce((a,c)=>a+c,0);
