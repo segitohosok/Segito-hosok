@@ -113,7 +113,7 @@ if(eq.includes("flower"))acc+=`<circle cx="66" cy="30" r="5" fill="#ff7bb0"/><ci
 let hnd="";if(k.hand&&k.xp&&skVisK(k,k.hand)){const t=tr(k,k.hand);if(t>=0)hnd=`<circle cx="81" cy="96" r="14" fill="${TC[t]}" opacity=".45"/><text x="81" y="104" font-size="22" text-anchor="middle">${SK[k.hand].e}</text>`}
 return `<svg viewBox="0 0 100 120" width="${w}" height="${w*1.2}" style="flex:none">${wing}${cape}${back}<rect x="30" y="68" width="40" height="46" rx="14" fill="${k.cl}"/><circle cx="50" cy="46" r="22" fill="${k.sk}"/>${hair}<circle cx="42" cy="48" r="2.6" fill="#222"/><circle cx="58" cy="48" r="2.6" fill="#222"/><path d="M43 56Q50 62 57 56" stroke="#a33" stroke-width="2.2" fill="none" stroke-linecap="round"/>${acc}${hnd}</svg>`}
 function toast(m){const d=document.createElement("div");d.className="toast";d.innerHTML=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}
-function nav(){return`<nav>${[["home","🧒","Profil"],["q","📜","Feladatok"],["inv","🎒","Táska"],["shop","🛍️","Bolt"],["par","🔑","Szülő"]].map(a=>`<button class="${tab==a[0]?"on":""}" onclick="tab='${a[0]}';R()"><b>${a[1]}</b>${a[2]}</button>`).join("")}</nav>`}
+function nav(){return`<nav>${[["home","🧒","Profil"],["q","📜","Feladatok"],["inv","🎒","Táska"],["shop","🛍️","Bolt"],["par","🔑","Szülő"]].map(a=>`<button class="${tab==a[0]||tab=="kal"&&a[0]=="home"?"on":""}" onclick="tab='${a[0]}';R()"><b>${a[1]}</b>${a[2]}</button>`).join("")}</nav>`}
 function creator(){const d=draft;
 const sw=(arr,key)=>arr.map((c,i)=>`<button class="sw ${d[key]==c||d[key]===i?"on":""}" style="background:${c}" onclick="draft.${key}=${typeof c=="string"?`'${c}'`:i};R()"></button>`).join("");
 return`<h2>${d.eid?"Kinézetem módosítása":"Új hős készítése"}</h2><div class="card row" style="align-items:flex-start">${av(d,130)}<div class="g">
@@ -137,7 +137,9 @@ return`<h3 style="margin-top:14px">⚔️ Kaland: heti sárkánycsata</h3><div c
 function bossHit(k,p){const b=boss();if(b.won)return null;const m=bmax(),before=Math.max(0,m-btot(b));b.dmg[k.id]=(b.dmg[k.id]||0)+BDMG;b.log=b.log.concat(`${p.i} ${esc(k.name)}: ${esc(p.n)} · −${BDMG}`).slice(-10);const after=Math.max(0,m-btot(b));
 if(!after){b.won=true;S.kids.forEach(x=>{if((b.dmg[x.id]||0)>=BMIN*BDMG){x.coins+=BWIN;x.eggs=(x.eggs||0)+1;x.news=(x.news||[]).concat(`🐲 Legyőztétek az anyasárkányt! 🪙 +${BWIN} és 🥚 sárkánytojás!`)}})}
 return{a:before/m*100,z:after/m*100,won:b.won,c:BOSS[b.n%BOSS.length][1]}}
-function attackAnim(k,p,h){const o=document.createElement("div"),pet=PETS.find(x=>x.id==k.pa);o.className="fight";o.innerHTML=`<div class="arena"><div class="hero">${av(k,100)}<span>${pet?pet.e:""}${SK[p.s].e}</span></div><div class="foe">${dragon(h.c)}<b class="boom">💥</b><b class="dmg">−${BDMG}</b></div></div><div class="bar orange"><i style="width:${h.a}%"></i></div><h2>${h.won?"🎉 Győzelem!":esc(k.name)+" támad!"}</h2><button>Átugrás</button>`;document.body.appendChild(o);o.querySelector("button").onclick=()=>o.remove();setTimeout(()=>{o.querySelector(".bar i").style.width=h.z+"%"},1200);setTimeout(()=>o.remove(),h.won?4500:3000)}
+function attackAnim(k,p,h){const o=document.createElement("div"),pet=PETS.find(x=>x.id==k.pa);o.className="fight";o.innerHTML=`<div class="arena"><div class="hero">${av(k,100)}<span>${pet?pet.e:""}${SK[p.s].e}</span></div><div class="foe">${dragon(h.c)}<b class="boom">💥</b><b class="dmg">−${BDMG}</b></div></div><div class="bar orange"><i style="width:${h.a}%"></i></div><h2>${h.won?"🎉 Győzelem!":esc(k.name)+" támad!"}</h2><button>Átugrás</button>`;document.body.appendChild(o);let done=false;const end=()=>{if(done)return;done=true;o.remove();playFights()};o.querySelector("button").onclick=end;setTimeout(()=>{o.querySelector(".bar i").style.width=h.z+"%"},1200);setTimeout(end,h.won?4500:3000)}
+function playFights(){if(tab!="kal"||draft||document.querySelector(".fight"))return;const k=K(),f=(k.fights||[]).shift();if(!f)return;save();attackAnim(k,f.p,f.h)}
+function questButton(k){const b=boss(),n=(k.fights||[]).length;return`<button style="width:100%;margin-top:10px;font-size:18px" onclick="tab='kal';R()">⚔️ Kaland${n?` · 💥 ${n} új támadás!`:""}<div style="font-size:13px">${b.won?"🏆 A sárkány legyőzve":"🐲 ❤️ "+Math.max(0,bmax()-btot(b))+" / "+bmax()}</div></button>`}
 function mk(){const d=draft;if(!d.name.trim()){toast("Adj nevet a hősnek!");return}
 S.kids.push({...d,id:Date.now(),xp:{},coins:0,owned:[],eq:[],pend:[],news:[]});S.cur=S.kids.length-1;draft=null;tab="home";save();R()}
 function newDraft(){draft={name:"",g:"f",hs:1,hc:HC[1],sk:SKN[2],cl:CL[1]}}
@@ -151,9 +153,10 @@ h+=`<div class="card"><div class="row sp" style="flex-wrap:wrap;gap:4px;margin-b
 h+=`<button class="alt" style="width:100%;margin-top:6px" onclick="tab='help';R()">📖 Hogyan működik?</button>`;
 h+=promoBanner(k);
 if(k.news.length)h+=`<div class="card" style="border-color:var(--acc)">${k.news.map(n=>`<div>${n}</div>`).join("")}<button style="margin-top:8px" onclick="K().news=[];save();R()">Szuper!</button></div>`;
-h+=bossView();h+=`<h3 style="margin-top:14px">Képességeim</h3>`+Object.keys(SK).filter(s=>skVisK(k,s)).map(s=>{const x=k.xp[s]||0,l=lvl(x),lo=(l-1)*(l-1)*25,p=l>=MAXL?100:Math.round((x-lo)/(need(l)-lo)*100);
+h+=questButton(k);h+=`<h3 style="margin-top:14px">Képességeim</h3>`+Object.keys(SK).filter(s=>skVisK(k,s)).map(s=>{const x=k.xp[s]||0,l=lvl(x),lo=(l-1)*(l-1)*25,p=l>=MAXL?100:Math.round((x-lo)/(need(l)-lo)*100);
 return`<div class="card"><div class="row sp"><b>${SK[s].i} ${SK[s].n}</b><span class="chip">${l>=MAXL?"👑 Mester":l+". szint"}</span></div><div class="bar" style="margin:6px 0 2px"><i style="width:${p}%"></i></div><div class="mut">${l>=MAXL?x+" XP":x+" / "+need(l)+" XP"} · ${tr(k,s)>=0?SK[s].t[tr(k,s)]:"még nincs eszköz"}</div></div>`}).join("")}
 if(tab=="help")h+=helpView();
+if(tab=="kal")h+=`<button class="alt" style="width:100%;margin-top:6px" onclick="tab='home';R()">← Vissza</button>`+bossView();
 if(tab=="q"){
 h+=`<h2>Mai feladatok</h2>${promoBanner(k)}<p class="mut">Válassz feladatot, állítsd be, mennyi ideig segítettél, aztán a szülő jóváhagyja.</p>`;
 if(k.pend.length)h+=`<div class="card"><b>⏳ Jóváhagyásra vár</b>${k.pend.map(p=>`<div class="mut">${p.i} ${esc(p.n)} · ${p.m} perc · +${p.xp} XP</div>`).join("")}</div>`;
@@ -168,7 +171,7 @@ if(!unlocked)h+=`<h2>Szülői rész</h2><div class="card"><p class="mut" style="
 else{const all=S.kids.flatMap(x=>x.pend.map(p=>({x,p})));
 h+=`<h2>Jóváhagyások</h2>`+(all.length?all.map(({x,p})=>`<div class="card"><b>${esc(x.name)}: ${p.i} ${esc(p.n)}</b><div class="mut">${p.m} perc · ${SK[p.s].n} · +${p.xp} XP</div><div class="row" style="margin-top:8px"><button onclick="ok(${x.id},${p.t})">Jóváhagyom ✔</button><button class="alt" onclick="no(${x.id},${p.t})">Elvetem</button></div></div>`).join(""):`<p class="mut">Nincs függő feladat.</p>`)+
 parExtra()+`<button class="alt" onclick="lockParent();R()">Kilépés</button>`}}
-a.innerHTML=h+nav();if(tab=="par"&&unlocked){gtype();qmode()}}
+a.innerHTML=h+nav();playFights();if(tab=="par"&&unlocked){gtype();qmode()}}
 function rep(id){const q=allQ().find(x=>x.id==id),k=K();k.pend.push({t:Date.now(),n:q.n,i:q.i,s:q.s,m:dur,xp:(dur>=15?q.x:0)+dur,q:q.id});save();toast("Elküldve a szülőnek!<br>"+q.i+" "+esc(q.n));R()}
 const fk=id=>S.kids.find(x=>x.id==id);
 function ok(id,t){const k=fk(id),p=k.pend.find(x=>x.t==t);k.pend=k.pend.filter(x=>x.t!=t);
@@ -181,7 +184,7 @@ if(k.pa){const pl=plv(k.px[k.pa]);k.px[k.pa]=Math.min((k.px[k.pa]||0)+Math.ceil(
 const a=lvl(k.xp[p.s]);
 k.news.push(`⭐ +${p.xp} XP és 🪙 +${cn} a(z) „${esc(p.n)}” feladatért!${pm?` 🎉 ${pm.mult}x akció`:""}${tbx?` ${SK[p.s].e} eszközbónusz: +${tbx} XP`:""}${obx?` 🦉 bagoly: +${obx} XP`:""}`);
 if(a>b){const lr=lvlRewards(k,p.s,b,a);k.news.push(`🎉 ${SK[p.s].n}: ${a}. szint!`+(tier(a)>tier(b)?` Új eszköz: <b>${SK[p.s].t[tier(a)]}</b> ${SK[p.s].e}`:"")+lr);toast(`🎉 ${esc(k.name)}: ${SK[p.s].n} ${a}. szint!`)}
-k.log=(k.log||[]).concat([{t:p.t,n:p.n,i:p.i,s:p.s,x:p.xp,c:cn}]).slice(-100);bonus(k,p);const hit=bossHit(k,p);save();R();if(hit)attackAnim(k,p,hit)}
+k.log=(k.log||[]).concat([{t:p.t,n:p.n,i:p.i,s:p.s,x:p.xp,c:cn}]).slice(-100);bonus(k,p);const hit=bossHit(k,p);if(hit)k.fights=(k.fights||[]).concat([{p,h:hit}]);save();R()}
 function no(id,t){const k=fk(id);k.pend=k.pend.filter(x=>x.t!=t);save();R()}
 function buy(id){const k=K(),it=SHOP.find(x=>x.id==id);if(!it||it.x||k.coins<it.p||gate(id)>hlv(k))return;k.coins-=it.p;k.owned.push(id);k.eq.push(id);save();toast(it.e+" "+it.n+" a tied!");R()}
 function eqp(id){const k=K();k.eq=k.eq.includes(id)?k.eq.filter(x=>x!=id):[...k.eq,id];if(draft&&draft.eid==k.id)draft.eq=k.eq;save();R()}
@@ -237,7 +240,7 @@ function hand(s){const k=K();k.hand=k.hand==s?null:s;save();R()}
 function helpView(){const d=(t,b)=>`<details class="card"><summary><b>${t}</b></summary><div style="margin-top:8px">${b}</div></details>`;
 const back=`<button class="alt" style="width:100%" onclick="tab='home';R()">← Vissza</button>`;
 return`<h2>Hogyan működik?</h2><p class="mut">Koppints egy részre, és kinyílik.</p>`+
-d("⭐ XP és szintek","Minden feladat XP-t ér. Amikor a szülő jóváhagyja, a képességed megkapja az XP-t, és ha elég összegyűlt, szintet lépsz. Minél magasabb a szint, annál több XP kell a következőhöz.")+
+d("🐲 Heti sárkánycsata","A Profilon a ⚔️ Kaland gombbal nyílik. Hétfőtől vasárnapig tart, minden jóváhagyott feladat 10 sebzés, a sárkány életereje hősönként 250. Ha legyőzitek, aki legalább 5-ször támadott, 300 érmét és egy sárkánytojást kap.")+d("⭐ XP és szintek","Minden feladat XP-t ér. Amikor a szülő jóváhagyja, a képességed megkapja az XP-t, és ha elég összegyűlt, szintet lépsz. Minél magasabb a szint, annál több XP kell a következőhöz.")+
 d("🛠️ Eszközök és bónuszok",`Alapból nincs eszközöd, a képesség szintjével érdemled ki: ${["fa","vas","ezüst","arany","gyémánt"].map((n,i)=>`${TL[i]}. szint: ${n} (+${TB[i]}% XP)`).join(" · ")}. A bónusz az adott képesség feladataiért jár, és az érme is nő vele. Az eszközt kézbe is veheted a Táskában, ekkor a hősödnél látszik. Meglepetésládából ajándék eszköz is jöhet: eggyel magasabb fokozat. A szint és az ajándék közül a magasabb számít.`)+
 d("🐾 Kis társak","Az aktív társ a jóváhagyott feladatokból fejlődik. A 2. szinttől szintenként +1 bónusz XP jár, legfeljebb +5. Különleges társak: a 🐲 Sárkány, 🦄 Unikornis és 🐦‍🔥 Főnix aktívként 2x érmét ad, a 🦉 Bagoly pedig +20% XP-t a Tanulás feladatokért. A táskában lévő kis társak nem fejlődnek, viszont minden jóváhagyott feladat után plusz érmét adnak a saját szintjük alapján (társonként legfeljebb +5).")+
 d("🔥 Sorozatok",`Napi sorozat: fogmosás, fürdés, állatgondozás és a szülő által megjelölt feladatok. Egymás utáni napokon bónusz érme: ${Object.entries(SB).map(([n,b])=>`${n}. nap +${b}`).join(", ")}. 📅 Heti cél: a házi feladatnál (és a szülő által beállított feladatoknál) egy héten (hétfőtől vasárnapig) a megadott számú különböző napon kell teljesíteni, és bónusz érme jár. A házi feladatnál most ${hwN()} nap kell, +${hwB()} érme.`)+
