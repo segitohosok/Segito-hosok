@@ -34,6 +34,12 @@ nav button.on{color:var(--ink);background:var(--line);outline:0}nav b{display:bl
 .tool{text-align:center;padding:10px 4px;border-radius:16px;border:3px solid}
 .bar.blue i{background:#3d7be0}.bar.orange i{background:#ff9f1c}.tool .e{font-size:34px}details.sec{margin:10px 0}details.sec>summary{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;cursor:pointer;list-style:none}details.sec>summary::-webkit-details-marker{display:none}details.sec[open]>summary{border-color:var(--acc)}details.card summary{cursor:pointer}details.card div{font-size:15px}.sw{width:30px;height:30px;border-radius:50%;padding:0;border:3px solid var(--line)}
 @media (prefers-reduced-motion:reduce){.toast{animation:none}.bar i{transition:none}}
+.drg{display:block;margin:4px auto}.drg.gone{opacity:.3}
+.fight{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:20px;text-align:center;overflow:hidden}.fight .bar{width:min(300px,90%)}
+.arena{display:flex;justify-content:space-between;align-items:flex-end;width:min(330px,100%)}.hero{animation:lunge 1.6s .3s ease-in-out}.hero span{font-size:30px}.foe{position:relative;animation:shake .5s 1.1s 2}
+.boom,.dmg{position:absolute;left:30%;font-size:48px;opacity:0}.boom{top:20%;animation:hit .7s 1.1s}.dmg{color:var(--acc2);top:-20px;animation:rise 1.2s 1.2s forwards}
+@keyframes lunge{45%,60%{transform:translateX(110px) rotate(12deg)}}@keyframes shake{25%{transform:translateX(10px) rotate(5deg)}75%{transform:translateX(-8px)}}@keyframes hit{30%,70%{opacity:1;transform:scale(1.3)}}@keyframes rise{20%{opacity:1}100%{opacity:1;transform:translateY(-24px)}}
+@media (prefers-reduced-motion:reduce){.fight *{animation:none!important}.dmg{opacity:1}}
 </style></head><body><div id="app"></div><div id="toastbox"></div>
 <script>
 const SK={kert:{n:"Kertészet",i:"🌱",t:["Fakapa","Vaskapa","Ezüstkapa","Aranykapa","Gyémántkapa"],e:"⛏️"},
@@ -107,7 +113,7 @@ if(eq.includes("flower"))acc+=`<circle cx="66" cy="30" r="5" fill="#ff7bb0"/><ci
 let hnd="";if(k.hand&&k.xp&&skVisK(k,k.hand)){const t=tr(k,k.hand);if(t>=0)hnd=`<circle cx="81" cy="96" r="14" fill="${TC[t]}" opacity=".45"/><text x="81" y="104" font-size="22" text-anchor="middle">${SK[k.hand].e}</text>`}
 return `<svg viewBox="0 0 100 120" width="${w}" height="${w*1.2}" style="flex:none">${wing}${cape}${back}<rect x="30" y="68" width="40" height="46" rx="14" fill="${k.cl}"/><circle cx="50" cy="46" r="22" fill="${k.sk}"/>${hair}<circle cx="42" cy="48" r="2.6" fill="#222"/><circle cx="58" cy="48" r="2.6" fill="#222"/><path d="M43 56Q50 62 57 56" stroke="#a33" stroke-width="2.2" fill="none" stroke-linecap="round"/>${acc}${hnd}</svg>`}
 function toast(m){const d=document.createElement("div");d.className="toast";d.innerHTML=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}
-function nav(){return`<nav>${[["home","🏠","Kaland"],["q","📜","Feladatok"],["inv","🎒","Táska"],["shop","🛍️","Bolt"],["par","🔑","Szülő"]].map(a=>`<button class="${tab==a[0]?"on":""}" onclick="tab='${a[0]}';R()"><b>${a[1]}</b>${a[2]}</button>`).join("")}</nav>`}
+function nav(){return`<nav>${[["home","🧒","Profil"],["q","📜","Feladatok"],["inv","🎒","Táska"],["shop","🛍️","Bolt"],["par","🔑","Szülő"]].map(a=>`<button class="${tab==a[0]?"on":""}" onclick="tab='${a[0]}';R()"><b>${a[1]}</b>${a[2]}</button>`).join("")}</nav>`}
 function creator(){const d=draft;
 const sw=(arr,key)=>arr.map((c,i)=>`<button class="sw ${d[key]==c||d[key]===i?"on":""}" style="background:${c}" onclick="draft.${key}=${typeof c=="string"?`'${c}'`:i};R()"></button>`).join("");
 return`<h2>${d.eid?"Kinézetem módosítása":"Új hős készítése"}</h2><div class="card row" style="align-items:flex-start">${av(d,130)}<div class="g">
@@ -117,7 +123,21 @@ ${d.eid?"":`<input id="nm" maxlength="24" placeholder="Hős neve" value="${esc(d
 <p class="mut" style="margin:10px 0 6px">Hajszín</p><div class="row" style="flex-wrap:wrap">${sw(HC,"hc")}</div>
 <p class="mut" style="margin:10px 0 6px">Bőrszín</p><div class="row" style="flex-wrap:wrap">${sw(SKN,"sk")}</div>
 <p class="mut" style="margin:10px 0 6px">Ruha színe</p><div class="row" style="flex-wrap:wrap">${sw(CL,"cl")}</div></div>
+${d.eid?wardrobe():""}
 ${d.eid?`<button style="width:100%" onclick="saveLook()">Mentés</button><button class="alt" style="width:100%;margin-top:8px" onclick="draft=null;R()">Mégsem</button>`:`<button style="width:100%" onclick="mk()">Indulhat a kaland!</button>${S.kids.length?`<button class="alt" style="width:100%;margin-top:8px" onclick="draft=null;R()">Mégsem</button>`:""}`}`}
+function wardrobe(){const k=fk(draft.eid);return`<div class="card"><h3 style="margin-bottom:8px">👕 Ruhatár</h3>${k.owned.length?`<div class="grid">${k.owned.map(id=>{const it=SHOP.find(x=>x.id==id),on=k.eq.includes(id);return`<button class="alt ${on?"on":""}" onclick="eqp('${id}')"><div style="font-size:30px">${it.e}</div>${it.n}<div class="mut">${on?"Viseled":"Felveszem"}</div></button>`}).join("")}</div>`:`<p class="mut">Még üres. Nézz be a boltba!</p>`}</div>`}
+const BOSS=[["Tűzanya","#d9482b","🔥"],["Jéganya","#3d9bd9","❄️"],["Erdőanya","#3f9e55","🍃"]];
+const BHP=250,BDMG=10,BMIN=5,BWIN=300;
+function boss(){const w=wk(Date.now());if(!S.boss||S.boss.wk!=w){S.boss={wk:w,n:S.boss?S.boss.n+1:0,dmg:{},log:[],won:false};save()}return S.boss}
+const bmax=()=>BHP*Math.max(1,S.kids.length),btot=b=>Object.values(b.dmg).reduce((a,c)=>a+c,0);
+function dragon(c,cls){return`<svg class="drg ${cls||""}" viewBox="0 0 120 100" width="150" aria-label="Anyasárkány"><path d="M45 50L8 14Q14 40 4 48Q22 46 24 60Q34 52 46 66ZM75 50L112 14Q106 40 116 48Q98 46 96 60Q86 52 74 66Z" fill="${c}" opacity=".7"/><ellipse cx="60" cy="70" rx="28" ry="26" fill="${c}"/><ellipse cx="60" cy="76" rx="16" ry="18" fill="#ffe7a8"/><path d="M42 20L36 3L52 14ZM78 20L84 3L68 14Z" fill="#ffe7a8"/><circle cx="60" cy="32" r="22" fill="${c}"/><circle cx="51" cy="28" r="5" fill="#fff"/><circle cx="69" cy="28" r="5" fill="#fff"/><circle cx="52" cy="29" r="2.5" fill="#222"/><circle cx="68" cy="29" r="2.5" fill="#222"/><ellipse cx="60" cy="43" rx="12" ry="8" fill="#ffe7a8"/><path d="M52 45Q60 50 68 45" stroke="#222" stroke-width="2" fill="none"/></svg>`}
+function bossView(){const b=boss(),m=bmax(),left=Math.max(0,m-btot(b)),p=Math.round(left/m*100),d=BOSS[b.n%BOSS.length],days=7-(new Date().getDay()+6)%7;
+const mood=b.won?"Legyőztétek! Hétfőn új sárkány jön.":p>60?"Büszkén feszít "+d[2]:p>25?"Mérges lett! 💢":"Szédül, jöhet a hajrá! 💫";
+return`<h3 style="margin-top:14px">⚔️ Kaland: heti sárkánycsata</h3><div class="card" style="text-align:center"><b>${d[0]} anyasárkány</b><div class="mut">${b.won?"🏆 győzelem":"még "+days+" nap"}</div>${dragon(d[1],b.won?"gone":"")}<div class="bar orange"><i style="width:${p}%"></i></div><div class="mut">❤️ ${left} / ${m} · ${mood}</div><div class="row" style="justify-content:center;flex-wrap:wrap;margin-top:8px">${S.kids.map(k=>`<div>${av(k,54)}<div class="mut">${esc(k.name)}<br>⚔️ ${b.dmg[k.id]||0}${k.eggs?` · 🥚${k.eggs}`:""}</div></div>`).join("")}</div>${b.log.slice(-4).reverse().map(x=>`<div class="mut">${x}</div>`).join("")}<div class="mut" style="margin-top:8px">${b.won?"🎁":"🔒"} Győzelemkor ${BWIN} érme és egy sárkánytojás annak, aki legalább ${BMIN}-ször támadott.</div></div>`}
+function bossHit(k,p){const b=boss();if(b.won)return null;const m=bmax(),before=Math.max(0,m-btot(b));b.dmg[k.id]=(b.dmg[k.id]||0)+BDMG;b.log=b.log.concat(`${p.i} ${esc(k.name)}: ${esc(p.n)} · −${BDMG}`).slice(-10);const after=Math.max(0,m-btot(b));
+if(!after){b.won=true;S.kids.forEach(x=>{if((b.dmg[x.id]||0)>=BMIN*BDMG){x.coins+=BWIN;x.eggs=(x.eggs||0)+1;x.news=(x.news||[]).concat(`🐲 Legyőztétek az anyasárkányt! 🪙 +${BWIN} és 🥚 sárkánytojás!`)}})}
+return{a:before/m*100,z:after/m*100,won:b.won,c:BOSS[b.n%BOSS.length][1]}}
+function attackAnim(k,p,h){const o=document.createElement("div"),pet=PETS.find(x=>x.id==k.pa);o.className="fight";o.innerHTML=`<div class="arena"><div class="hero">${av(k,100)}<span>${pet?pet.e:""}${SK[p.s].e}</span></div><div class="foe">${dragon(h.c)}<b class="boom">💥</b><b class="dmg">−${BDMG}</b></div></div><div class="bar orange"><i style="width:${h.a}%"></i></div><h2>${h.won?"🎉 Győzelem!":esc(k.name)+" támad!"}</h2><button>Átugrás</button>`;document.body.appendChild(o);o.querySelector("button").onclick=()=>o.remove();setTimeout(()=>{o.querySelector(".bar i").style.width=h.z+"%"},1200);setTimeout(()=>o.remove(),h.won?4500:3000)}
 function mk(){const d=draft;if(!d.name.trim()){toast("Adj nevet a hősnek!");return}
 S.kids.push({...d,id:Date.now(),xp:{},coins:0,owned:[],eq:[],pend:[],news:[]});S.cur=S.kids.length-1;draft=null;tab="home";save();R()}
 function newDraft(){draft={name:"",g:"f",hs:1,hc:HC[1],sk:SKN[2],cl:CL[1]}}
@@ -131,7 +151,7 @@ h+=`<div class="card"><div class="row sp" style="flex-wrap:wrap;gap:4px;margin-b
 h+=`<button class="alt" style="width:100%;margin-top:6px" onclick="tab='help';R()">📖 Hogyan működik?</button>`;
 h+=promoBanner(k);
 if(k.news.length)h+=`<div class="card" style="border-color:var(--acc)">${k.news.map(n=>`<div>${n}</div>`).join("")}<button style="margin-top:8px" onclick="K().news=[];save();R()">Szuper!</button></div>`;
-h+=`<h3 style="margin-top:14px">Képességeim</h3>`+Object.keys(SK).filter(s=>skVisK(k,s)).map(s=>{const x=k.xp[s]||0,l=lvl(x),lo=(l-1)*(l-1)*25,p=l>=MAXL?100:Math.round((x-lo)/(need(l)-lo)*100);
+h+=bossView();h+=`<h3 style="margin-top:14px">Képességeim</h3>`+Object.keys(SK).filter(s=>skVisK(k,s)).map(s=>{const x=k.xp[s]||0,l=lvl(x),lo=(l-1)*(l-1)*25,p=l>=MAXL?100:Math.round((x-lo)/(need(l)-lo)*100);
 return`<div class="card"><div class="row sp"><b>${SK[s].i} ${SK[s].n}</b><span class="chip">${l>=MAXL?"👑 Mester":l+". szint"}</span></div><div class="bar" style="margin:6px 0 2px"><i style="width:${p}%"></i></div><div class="mut">${l>=MAXL?x+" XP":x+" / "+need(l)+" XP"} · ${tr(k,s)>=0?SK[s].t[tr(k,s)]:"még nincs eszköz"}</div></div>`}).join("")}
 if(tab=="help")h+=helpView();
 if(tab=="q"){
@@ -140,8 +160,7 @@ if(k.pend.length)h+=`<div class="card"><b>⏳ Jóváhagyásra vár</b>${k.pend.m
 h+=`<div class="row" style="flex-wrap:wrap;margin:8px 0">Idő: ${[5,15,30,60].map(m=>`<button class="alt ${dur==m?"on":""}" onclick="dur=${m};R()">${m} perc</button>`).join("")}</div>`;
 h+=allQ().filter(q=>vis(k,q)).map(q=>`<div class="card row"><span style="font-size:30px">${q.i}</span><div class="g"><b>${esc(q.n)}</b><div class="mut">${SK[q.s].n} · ${(dur>=15?q.x:0)+dur} XP${tbn(k,q.s)}${sinfo(k,q)}</div></div><button onclick="rep(${q.id})">Kész!</button></div>`).join("")}
 if(tab=="inv"){
-h+=`<h2>Táska</h2>${toolsView(k)}${petsView(k)}${giftsView(k)}
-<h3 style="margin-top:14px">Ruhatár</h3>${k.owned.length?`<div class="grid">${k.owned.map(id=>{const it=SHOP.find(x=>x.id==id),on=k.eq.includes(id);return`<button class="alt ${on?"on":""}" onclick="eqp('${id}')"><div style="font-size:30px">${it.e}</div>${it.n}<div class="mut">${on?"Viseled":"Felveszem"}</div></button>`}).join("")}</div>`:`<p class="mut">Még üres. Nézz be a boltba!</p>`}`}
+h+=`<h2>Táska</h2>${toolsView(k)}${petsView(k)}${giftsView(k)}`}
 if(tab=="shop"){
 h+=`<h2>Bolt</h2><h3 style="margin:4px 0">Egyenleged: 🪙 ${k.coins}</h3><p class="mut">Ruhák: csak látvány. Kis társak: bónusz XP (lent). Jutalmak: valódi dolgok, amiket a szülő ad át. Egyes ruhák és kis társak magasabb hős szinttől nyílnak.</p>`+SHOP.filter(it=>!it.x).map(it=>{const has=k.owned.includes(it.id);return`<div class="card row"><span style="font-size:30px">${it.e}</span><div class="g"><b>${it.n}</b><div class="mut">🪙 ${it.p}${gate(it.id)>hlv(k)?` · 🔒 ${gate(it.id)}. hős szinttől`:""}</div></div><button ${has||k.coins<it.p||gate(it.id)>hlv(k)?"disabled":""} onclick="buy('${it.id}')">${has?"Megvan":"Megveszem"}</button></div>`}).join("")+shopMore(k)}
 if(tab=="par"){
@@ -162,10 +181,10 @@ if(k.pa){const pl=plv(k.px[k.pa]);k.px[k.pa]=Math.min((k.px[k.pa]||0)+Math.ceil(
 const a=lvl(k.xp[p.s]);
 k.news.push(`⭐ +${p.xp} XP és 🪙 +${cn} a(z) „${esc(p.n)}” feladatért!${pm?` 🎉 ${pm.mult}x akció`:""}${tbx?` ${SK[p.s].e} eszközbónusz: +${tbx} XP`:""}${obx?` 🦉 bagoly: +${obx} XP`:""}`);
 if(a>b){const lr=lvlRewards(k,p.s,b,a);k.news.push(`🎉 ${SK[p.s].n}: ${a}. szint!`+(tier(a)>tier(b)?` Új eszköz: <b>${SK[p.s].t[tier(a)]}</b> ${SK[p.s].e}`:"")+lr);toast(`🎉 ${esc(k.name)}: ${SK[p.s].n} ${a}. szint!`)}
-k.log=(k.log||[]).concat([{t:p.t,n:p.n,i:p.i,s:p.s,x:p.xp,c:cn}]).slice(-100);bonus(k,p);save();R()}
+k.log=(k.log||[]).concat([{t:p.t,n:p.n,i:p.i,s:p.s,x:p.xp,c:cn}]).slice(-100);bonus(k,p);const hit=bossHit(k,p);save();R();if(hit)attackAnim(k,p,hit)}
 function no(id,t){const k=fk(id);k.pend=k.pend.filter(x=>x.t!=t);save();R()}
 function buy(id){const k=K(),it=SHOP.find(x=>x.id==id);if(!it||it.x||k.coins<it.p||gate(id)>hlv(k))return;k.coins-=it.p;k.owned.push(id);k.eq.push(id);save();toast(it.e+" "+it.n+" a tied!");R()}
-function eqp(id){const k=K();k.eq=k.eq.includes(id)?k.eq.filter(x=>x!=id):[...k.eq,id];save();R()}
+function eqp(id){const k=K();k.eq=k.eq.includes(id)?k.eq.filter(x=>x!=id):[...k.eq,id];if(draft&&draft.eid==k.id)draft.eq=k.eq;save();R()}
 function petv(k){if(!k.pa)return`<div style="flex:none;width:96px"></div>`;const p=PETS.find(x=>x.id==k.pa),l=plv(k.px[k.pa]);return`<div style="flex:none;width:96px;text-align:center;overflow-wrap:anywhere"><div style="font-size:${26+Math.min(l,5)*3}px;line-height:1.1">${p.e}</div><div style="font-size:12px;font-weight:700">${esc(k.pn[p.id]||p.n)}<br>${l}. szint${isX2(p.id)?"<br>🪙 2x":p.id=="owl"?"<br>📚 +20%":""}</div></div>`}
 function petBottom(k){if(!k.pa)return"";const id=k.pa,p=PETS.find(x=>x.id==id),x=k.px[id]||0,l=plv(x),L=hlv(k),t=m=>`<div class="mut" style="font-size:12px">${p.e} ${esc(k.pn[id]||p.n)} · ${m}</div>`;
 if(l>=6)return t(`${l}. szint · ⭐ Max bónusz`);
@@ -278,7 +297,7 @@ return`<h3 style="margin-top:14px">🎁 Ajándék küldése</h3><div class="card
 function giveGift(k,ty,msg){let t="";const m=msg?`<div class="mut">„${esc(msg)}”</div>`:"";
 if(ty=="coin"){const n=Math.max(1,+gam.value||0);k.coins+=n;t=`🪙 +${n} érme`}
 else if(ty=="xp"){const n=Math.max(1,+gam.value||0),s=gsk.value,b=lvl(k.xp[s]||0);k.xp[s]=(k.xp[s]||0)+n;const a=lvl(k.xp[s]);t=`⭐ +${n} XP: ${SK[s].n}`;if(a>b){t+=` · 🎉 ${a}. szint!`+(tier(a)>tier(b)?` Új eszköz: <b>${SK[s].t[tier(a)]}</b> ${SK[s].e}`:"")+lvlRewards(k,s,b,a)}}
-else if(ty=="cloth"){const x=SHOP.find(y=>y.id==gcl.value);if(k.owned.includes(x.id))return"már megvan";k.owned.push(x.id);t=`${x.e} ${esc(x.n)} (a Táska ruhatárában)`}
+else if(ty=="cloth"){const x=SHOP.find(y=>y.id==gcl.value);if(k.owned.includes(x.id))return"már megvan";k.owned.push(x.id);t=`${x.e} ${esc(x.n)} (a Profil → Kinézet ruhatárában)`}
 else if(ty=="pet"){const x=PETS.find(y=>y.id==gpt.value);if(k.pets.includes(x.id))return"már megvan";k.pets.push(x.id);k.pn[x.id]=x.n;k.px[x.id]=0;if(!k.pa)k.pa=x.id;t=`${x.e} ${esc(x.n)} kis társ`}
 else if(ty=="tool"){const s=gsk.value,c=tr(k,s);if(c>=4)return"már gyémánt eszköze van";k.gt[s]=c+1;t=`🛠️ ${SK[s].t[c+1]} ${SK[s].e} (+${TB[c+1]}% XP)`}
 else{const n=gnm.value.trim();if(!n)return"nincs név";const e=gem.value.trim()||"🎁";k.gifts.push({t:Date.now(),e,n,m:msg});t=`${esc(e)} ${esc(n)}`}
