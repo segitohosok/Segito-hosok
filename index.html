@@ -147,8 +147,8 @@ ${d.eid?"":`<input id="nm" maxlength="24" placeholder="Hős neve" value="${esc(d
 <p class="mut" style="margin:10px 0 6px">Ruha színe</p><div class="row" style="flex-wrap:wrap">${sw(CL,"cl")}</div></div>
 ${d.eid?wardrobe():""}
 ${d.eid?`<button style="width:100%" onclick="saveLook()">Mentés</button><button class="alt" style="width:100%;margin-top:8px" onclick="draft=null;R()">Mégsem</button>`:`<button style="width:100%" onclick="mk()">Indulhat a kaland!</button>${S.kids.length?`<button class="alt" style="width:100%;margin-top:8px" onclick="draft=null;R()">Mégsem</button>`:""}`}`}
-  
-function wardrobe(){const k=fk(draft.eid);return`<div class="card"><h3 style="margin-bottom:8px">👕 Ruhatár</h3>${k.owned.length?`<div class="grid">${k.owned.map(id=>{const it=SHOP.find(x=>x.id==id),on=k.eq.includes(id);return`<button class="alt ${on?"on":""}" onclick="eqp('${id}')"><div>${itemIcon(k,it)}</div>${it.n}<div class="mut">${on?"Viseled":"Felveszem"}</div></button>`}).join("")}</div>`:`<p class="mut">Még üres. Nézz be a boltba!</p>`}</div>`}
+function wardrobe(){const k=draft;return`<div class="card"><h3 style="margin-bottom:8px">👕 Ruhatár</h3>${k.owned.length?`<div class="grid">${k.owned.map(id=>{const it=SHOP.find(x=>x.id==id),on=k.eq.includes(id);return`<button class="alt ${on?"on":""}" onclick="eqpDraft('${id}')"><div>${itemIcon(k,it)}</div>${it.n}<div class="mut">${on?"Viseled":"Felveszem"}</div></button>`}).join("")}</div>`:`<p class="mut">Még üres. Nézz be a boltba!</p>`}</div>`}
+function eqpDraft(id){const i=draft.eq.indexOf(id);if(i>=0)draft.eq.splice(i,1);else{const it=SHOP.find(x=>x.id==id);if(it&&it.t)draft.eq=draft.eq.filter(x=>SHOP.find(y=>y.id==x)?.t!=it.t);draft.eq.push(id)}R()}
 const BOSS=[["Tüzes","#d9482b","🔥"],["Jeges","#3d9bd9","❄️"],["Erdei","#3f9e55","🍃"]];
 const BHP=200,BMIN=50,BWIN=300,bdmg=m=>({5:3,15:10,30:20,60:40}[m]||Math.round(m*2/3));
 function boss(){const w=wk(Date.now());if(!S.boss||S.boss.wk!=w){S.boss={wk:w,n:S.boss?S.boss.n+1:0,dmg:{},log:[],won:false};save()}return S.boss}
@@ -287,8 +287,8 @@ function renk(){const k=fk(+rk.value),n=rnm.value.trim();if(!k||!n){toast("Írd 
 function petsView(k){let h=`<h3 style="margin-top:14px">🐾 Kis társaim</h3>`;
 if(!k.pets.length)return h+`<p class="mut">Még nincs társad. Nézz be a boltba!</p>`;
 return h+`<p class="mut">Az aktív társ fejlődik és XP bónuszt ad. A 🐲 Sárkány, 🦄 Unikornis és 🐦‍🔥 Főnix aktívként 2x érmét hoz, a 🦉 Bagoly +20% XP-t a Tanulás feladatokért. A táskában lévő társaid nem fejlődnek tovább, viszont minden jóváhagyott feladatnál bónusz érmét hoznak a szintjük alapján (társonként legfeljebb +5).</p>`+k.pets.map(id=>{const p=PETS.find(x=>x.id==id),l=plv(k.px[id]),a=k.pa==id;return`<div class="card row"><span>${petImg(id,l,54)}</span><div class="g">${pedit==id?`<input id="pne" value="${esc(k.pn[id]||p.n)}" maxlength="16" style="width:150px"> <button onclick="savePet('${id}')">✔</button> <button class="alt" onclick="pedit=null;R()">✕</button>`:`<b>${esc(k.pn[id]||p.n)}${a?" ✔":""}</b> <button class="alt" style="padding:0 6px;font-size:14px" onclick="pedit='${id}';R()">✏️</button>`}<div class="mut">${esc(p.n)} · ${l}. szint · bónusz: +${Math.min(5,l-1)} XP${petTag(id)}${a?"":` (ha melletted van) · 🪙 +${Math.min(5,l)} érme feladatonként a táskában`}</div>${petBar(k,id)}</div><button class="${a?"":"alt"}" ${a?"disabled":""} onclick="act('${id}')">${a?"Veled van":"Mellém hívom"}</button></div>`}).join("")}
-function editLook(){const k=K();draft={...k,eid:k.id};R();}
-function saveLook(){const k=K(),d=draft;["g","hs","hc","sk","cl"].forEach(f=>k[f]=d[f]);draft=null;save();toast("Kinézet elmentve");R()}
+function editLook(){const k=K();draft=JSON.parse(JSON.stringify({...k,eid:k.id}));R()}
+function saveLook(){const k=K(),d=draft;["g","hs","hc","sk","cl","eq"].forEach(f=>k[f]=d[f]);draft=null;save();toast("Kinézet elmentve");R()}
 const BK="sh1_b",PK="sh1_pre";let rs=null;
 function bget(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}}
 function pget(){try{return JSON.parse(localStorage.getItem(PK))}catch(e){return null}}
