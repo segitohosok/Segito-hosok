@@ -142,14 +142,19 @@ function nav(){return`<nav>${[["home","🧒","Profil"],["q","📜","Feladatok"],
 function creator(){const d=draft;
 const sw=(arr,key)=>arr.map((c,i)=>`<button class="sw ${d[key]==c||d[key]===i?"on":""}" style="background:${c}" onclick="draft.${key}=${typeof c=="string"?`'${c}'`:i};R()"></button>`).join("");
 return`<h2>${d.eid?"Kinézetem módosítása":"Új hős készítése"}</h2><div class="card row" style="align-items:flex-start">${av(d,130)}<div class="g">
+
+
 ${d.eid?"":`<input id="nm" maxlength="24" placeholder="Hős neve" value="${esc(d.name)}" oninput="draft.name=this.value">`}
-<p class="mut" style="margin:8px 0 4px">Nem</p><div class="row"><button class="alt ${d.g=="f"?"on":""}" onclick="draft.g='f';if(!draft.eid)draft.hs=1;R()">Lány</button><button class="alt ${d.g=="m"?"on":""}" onclick="draft.g='m';if(!draft.eid)draft.hs=0;R()">Fiú</button></div></div></div>
-<div class="card"><p class="mut" style="margin:0 0 6px">Frizura</p><div class="row" style="flex-wrap:wrap">${["Rövid","Hosszú","Kontyos","Tüskés","Lófarok","Két copf","Göndör","Bob","Frufrus","Rövidre nyírt"].map((n,i)=>`<button class="alt ${d.hs==i?"on":""}" onclick="draft.hs=${i};R()">${n}</button>`).join("")}</div>
+<p class="mut" style="margin:8px 0 4px">Nem</p><div class="row"><button class="alt ${d.g=="f"?"on":""}" onclick="draft.g='f';if(![0,1,2,4,5,6,7,8].includes(draft.hs))draft.hs=1;R()">Lány</button><button class="alt ${d.g=="m"?"on":""}" onclick="draft.g='m';if(![0,3,6,9].includes(draft.hs))draft.hs=0;R()">Fiú</button></div></div></div>
+<div class="card"><p class="mut" style="margin:0 0 6px">Frizura</p><div class="row" style="flex-wrap:wrap">${["Rövid","Hosszú","Kontyos","Tüskés","Lófarok","Két copf","Göndör","Bob","Frufrus","Rövidre nyírt"].map((n,i)=>(d.g=="f"?[0,1,2,4,5,6,7,8]:[0,3,6,9]).includes(i)?`<button class="alt ${d.hs==i?"on":""}" onclick="draft.hs=${i};R()">${n}</button>`:"").join("")}</div>
 <p class="mut" style="margin:10px 0 6px">Hajszín</p><div class="row" style="flex-wrap:wrap">${sw(HC,"hc")}</div>
 <p class="mut" style="margin:10px 0 6px">Bőrszín</p><div class="row" style="flex-wrap:wrap">${sw(SKN,"sk")}</div>
 <p class="mut" style="margin:10px 0 6px">Ruha színe</p><div class="row" style="flex-wrap:wrap">${sw(CL,"cl")}</div></div>
 ${d.eid?wardrobe():""}
 ${d.eid?`<button style="width:100%" onclick="saveLook()">Mentés</button><button class="alt" style="width:100%;margin-top:8px" onclick="draft=null;R()">Mégsem</button>`:`<button style="width:100%" onclick="mk()">Indulhat a kaland!</button>${S.kids.length?`<button class="alt" style="width:100%;margin-top:8px" onclick="draft=null;R()">Mégsem</button>`:""}`}`}
+
+
+  
 function wardrobe(){const k=fk(draft.eid);return`<div class="card"><h3 style="margin-bottom:8px">👕 Ruhatár</h3>${k.owned.length?`<div class="grid">${k.owned.map(id=>{const it=SHOP.find(x=>x.id==id),on=k.eq.includes(id);return`<button class="alt ${on?"on":""}" onclick="eqp('${id}')"><div>${itemIcon(k,it)}</div>${it.n}<div class="mut">${on?"Viseled":"Felveszem"}</div></button>`}).join("")}</div>`:`<p class="mut">Még üres. Nézz be a boltba!</p>`}</div>`}
 const BOSS=[["Tüzes","#d9482b","🔥"],["Jeges","#3d9bd9","❄️"],["Erdei","#3f9e55","🍃"]];
 const BHP=200,BMIN=50,BWIN=300,bdmg=m=>({5:3,15:10,30:20,60:40}[m]||Math.round(m*2/3));
