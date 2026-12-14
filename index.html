@@ -121,7 +121,6 @@ const wing=eq.includes("wings")?`<path d="M30 75Q0 48 6 98Q19 91 25 103Q28 95 31
 if(eq.includes("mester"))acc+=`<circle cx="50" cy="86" r="8" fill="#ffd34a" stroke="#c98f00" stroke-width="2"/><path d="M50 80L52 85L57 85L53 88L55 93L50 90L45 93L47 88L43 85L48 85Z" fill="#c98f00"/>`;
 if(eq.includes("flower"))acc+=[0,72,144,216,288].map(a=>`<circle cx="66" cy="25.5" r="3.6" fill="#ff7bb0" transform="rotate(${a} 66 30)"/>`).join("")+`<circle cx="66" cy="30" r="3" fill="#ffe27a"/>`;
 let hnd="";if(k.hand&&k.xp&&skVisK(k,k.hand)){const t=tr(k,k.hand);if(t>=0)hnd=`<circle cx="81" cy="96" r="14" fill="${TC[t]}" opacity=".45"/><text x="81" y="104" font-size="22" text-anchor="middle">${SK[k.hand].e}</text>`}
-
 const ink=`stroke="#2b2b4a" stroke-width="1.6" stroke-linejoin="round"`;
 const legs=`<ellipse cx="50" cy="115" rx="27" ry="4" fill="#0002"/><g ${ink}><rect x="38" y="92" width="10" height="20" rx="4" fill="#3d4f7c"/><rect x="52" y="92" width="10" height="20" rx="4" fill="#3d4f7c"/><path d="M35 117Q35 107 43 107T50 117Z M50 117Q50 107 58 107T65 117Z" fill="#8a4a1f"/></g>`;
 const arm=(x,a)=>`<g transform="rotate(${a} ${x+4.5} 72)" ${ink}><rect x="${x}" y="69" width="9" height="26" rx="4.5" fill="${k.cl}"/><circle cx="${x+4.5}" cy="96" r="5" fill="${k.sk}"/></g>`;
@@ -133,8 +132,6 @@ if(cp)cp=`<g ${ink}>${cape}</g><path d="M36 78L27 115M64 78L73 115M50 100V116" s
 if(wg)wg=`${wing}<path d="M26 80L12 94M29 88L18 98M74 80L88 94M71 88L82 98" stroke="#8fc8ea" stroke-width="2" fill="none"/>`;
 if(k.only){const V={cap:"23 8 58 40",flower:"58 22 16 16",bow:"55 18 22 20",scarf:"32 60 36 30",glass:"34 38 32 18",mask:"28 38 44 17",cape:"16 66 68 54",wiz:"22 0 56 42",wings:"2 58 96 48",crown:"29 3 42 26",pirate:"14 -3 76 46",halo:"31 5 38 14",horn:"41 1 18 28",helm:"23 0 54 43",mester:"40 76 20 20"};return`<svg viewBox="${V[k.only]}" width="${w}" height="${w}" style="flex:none">${wg}${cp}<g ${ink}>${acc}</g></svg>`}
 return `<svg viewBox="0 0 100 120" width="${w}" height="${w*1.2}" style="flex:none">${wg}${cp}${back}${legs}${body}${head}${hair}${face}<g ${ink}>${acc}</g>${hnd}</svg>`}
-
-
 function itemIcon(k,it){return it.id=="pirate"?av({...k,eq:["pirate"],hand:"",only:"pirate"},44):`<span style="font-size:30px">${it.e}</span>`}
 function petImg(id,l,w){return`<span style="font-size:${w*.85}px;line-height:1.2">${PETS.find(x=>x.id==id).e}</span>`}
 function toast(m){if(/szint/.test(m))confetti();const d=document.createElement("div");d.className="toast";d.innerHTML=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}
@@ -142,18 +139,14 @@ function nav(){return`<nav>${[["home","🧒","Profil"],["q","📜","Feladatok"],
 function creator(){const d=draft;
 const sw=(arr,key)=>arr.map((c,i)=>`<button class="sw ${d[key]==c||d[key]===i?"on":""}" style="background:${c}" onclick="draft.${key}=${typeof c=="string"?`'${c}'`:i};R()"></button>`).join("");
 return`<h2>${d.eid?"Kinézetem módosítása":"Új hős készítése"}</h2><div class="card row" style="align-items:flex-start">${av(d,130)}<div class="g">
-
-
 ${d.eid?"":`<input id="nm" maxlength="24" placeholder="Hős neve" value="${esc(d.name)}" oninput="draft.name=this.value">`}
-<p class="mut" style="margin:8px 0 4px">Nem</p><div class="row"><button class="alt ${d.g=="f"?"on":""}" onclick="draft.g='f';if(![0,1,2,4,5,6,7,8].includes(draft.hs))draft.hs=1;R()">Lány</button><button class="alt ${d.g=="m"?"on":""}" onclick="draft.g='m';if(![0,3,6,9].includes(draft.hs))draft.hs=0;R()">Fiú</button></div></div></div>
-<div class="card"><p class="mut" style="margin:0 0 6px">Frizura</p><div class="row" style="flex-wrap:wrap">${["Rövid","Hosszú","Kontyos","Tüskés","Lófarok","Két copf","Göndör","Bob","Frufrus","Rövidre nyírt"].map((n,i)=>(d.g=="f"?[0,1,2,4,5,6,7,8]:[0,3,6,9]).includes(i)?`<button class="alt ${d.hs==i?"on":""}" onclick="draft.hs=${i};R()">${n}</button>`:"").join("")}</div>
+<p class="mut" style="margin:8px 0 4px">Nem</p><div class="row"><button class="alt ${d.g=="f"?"on":""}" onclick="draft.g='f';if(![0,1,2,4,5,6,7,8].includes(draft.hs))draft.hs=1;R()">Lány</button><button class="alt ${d.g=="m"?"on":""}" onclick="draft.g='m';if(![0,3,6,8,9].includes(draft.hs))draft.hs=0;R()">Fiú</button></div></div></div>
+<div class="card"><p class="mut" style="margin:0 0 6px">Frizura</p><div class="row" style="flex-wrap:wrap">${["Rövid","Hosszú","Kontyos","Tüskés","Lófarok","Két copf","Göndör","Bob","Frufrus","Rövidre nyírt"].map((n,i)=>(d.g=="f"?[0,1,2,4,5,6,7,8]:[0,3,6,8,9]).includes(i)?`<button class="alt ${d.hs==i?"on":""}" onclick="draft.hs=${i};R()">${n}</button>`:"").join("")}</div>
 <p class="mut" style="margin:10px 0 6px">Hajszín</p><div class="row" style="flex-wrap:wrap">${sw(HC,"hc")}</div>
 <p class="mut" style="margin:10px 0 6px">Bőrszín</p><div class="row" style="flex-wrap:wrap">${sw(SKN,"sk")}</div>
 <p class="mut" style="margin:10px 0 6px">Ruha színe</p><div class="row" style="flex-wrap:wrap">${sw(CL,"cl")}</div></div>
 ${d.eid?wardrobe():""}
 ${d.eid?`<button style="width:100%" onclick="saveLook()">Mentés</button><button class="alt" style="width:100%;margin-top:8px" onclick="draft=null;R()">Mégsem</button>`:`<button style="width:100%" onclick="mk()">Indulhat a kaland!</button>${S.kids.length?`<button class="alt" style="width:100%;margin-top:8px" onclick="draft=null;R()">Mégsem</button>`:""}`}`}
-
-
   
 function wardrobe(){const k=fk(draft.eid);return`<div class="card"><h3 style="margin-bottom:8px">👕 Ruhatár</h3>${k.owned.length?`<div class="grid">${k.owned.map(id=>{const it=SHOP.find(x=>x.id==id),on=k.eq.includes(id);return`<button class="alt ${on?"on":""}" onclick="eqp('${id}')"><div>${itemIcon(k,it)}</div>${it.n}<div class="mut">${on?"Viseled":"Felveszem"}</div></button>`}).join("")}</div>`:`<p class="mut">Még üres. Nézz be a boltba!</p>`}</div>`}
 const BOSS=[["Tüzes","#d9482b","🔥"],["Jeges","#3d9bd9","❄️"],["Erdei","#3f9e55","🍃"]];
@@ -251,7 +244,6 @@ function addr(){const n=rn.value.trim();if(!n){toast("Írd be a jutalom nevét")
 function delr(id){S.rw=rw().filter(r=>r.id!=id);save();R()}
 function parExtra(){let h="";const cl=S.kids.flatMap(x=>x.claims.map(c=>({x,c})));
 if(cl.length)h+=`<h3 style="margin-top:14px">Jutalom-kérések</h3>`+cl.map(({x,c})=>`<div class="card"><b>${esc(x.name)}: ${esc(c.e)} ${esc(c.n)}</b><div class="row" style="margin-top:8px"><button onclick="cdone(${x.id},${c.t},1)">Átadtam ✔</button><button class="alt" onclick="cdone(${x.id},${c.t},0)">Érmék vissza</button></div></div>`).join("");
-
 h+=weekView()+saveReminder();let a="";
 a+=promoView()+giftView()+baseView();
 a+=`<h3 style="margin-top:14px">Saját feladat felvétele</h3><div class="card"><input id="qn" placeholder="Feladat neve (pl. Matek házi)"><div class="row" style="margin-top:8px"><select id="qs" style="flex:1">${Object.keys(SK).map(s=>`<option value="${s}">${SK[s].i} ${SK[s].n}</option>`).join("")}</select><input id="qx" type="number" value="10" min="1" style="width:80px"></div><details style="margin-top:8px"><summary class="mut">Haladó beállítások (sorozat, egyszeri, kinek)</summary><div class="row" style="margin-top:8px"><select id="qm" onchange="qmode()" style="flex:1"><option value="">Nincs sorozat</option><option value="d">🔥 Napi sorozat</option><option value="w">📅 Heti cél</option></select></div><div id="qw" class="row" style="margin-top:8px;display:none"><select id="qwn">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}"${n==3?" selected":""}>hetente ${n} napon</option>`).join("")}</select><input id="qwb" type="number" value="300" min="0" style="width:90px"><span class="mut">érme</span></div><label class="row mut" style="margin-top:8px"><input type="checkbox" id="qo" style="width:auto"> Egyszeri feladat (jóváhagyás után eltűnik)</label><p class="mut" style="margin:8px 0 4px">Kinek szóljon?</p>${kidChecks("qk")}</details><button style="margin-top:8px" onclick="addq()">Hozzáadás</button>${S.cq.map(q=>`<div class="row sp mut" style="margin-top:6px"><span>${q.i} ${esc(q.n)} · ${q.x} XP${qtag(q)}</span><button class="alt" onclick="delq(${q.id})">✕</button></div>`).join("")}</div>`;
