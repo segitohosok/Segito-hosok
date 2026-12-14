@@ -114,12 +114,13 @@ if(eq.includes("bow"))acc+=`<path d="M66 28L58 23L58 33Z M66 28L74 23L74 33Z" fi
 if(eq.includes("mask"))acc+=`<rect x="30" y="41" width="40" height="11" rx="5" fill="#222"/><circle cx="42" cy="47" r="3" fill="#fff"/><circle cx="58" cy="47" r="3" fill="#fff"/>`;
 if(eq.includes("wiz"))acc+=`<path d="M26 36L50 2L74 36Z" fill="#6a3fc4"/><rect x="24" y="34" width="52" height="5" rx="2.5" fill="#4b2a96"/><circle cx="50" cy="20" r="3" fill="#ffcf4a"/>`;
 if(eq.includes("halo"))acc+=`<ellipse cx="50" cy="12" rx="16" ry="4" fill="none" stroke="#ffd34a" stroke-width="3"/>`;
-if(eq.includes("pirate"))acc+=`<path d="M26 36Q50 8 74 36Z" fill="#1d1d1d"/><rect x="24" y="34" width="52" height="5" rx="2.5" fill="#333"/><circle cx="50" cy="26" r="3.5" fill="#fff"/>`;
+if(eq.includes("pirate"))acc+=`<path d="M72 20Q90 4 88 -2Q74 2 68 17Z" fill="#e8573c"/><path d="M17 36Q14 22 27 22Q33 5 50 5Q67 5 73 22Q86 22 83 36Q67 29 50 29Q33 29 17 36Z" fill="#26262e"/><path d="M19 34Q34 27 50 27Q66 27 81 34" stroke="#ffc928" stroke-width="2.5" fill="none"/><path d="M42 14L58 25M58 14L42 25" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="15" r="5.5" fill="#fff"/><rect x="47" y="17" width="6" height="5" rx="1" fill="#fff"/><g fill="#222"><circle cx="48" cy="15" r="1.4"/><circle cx="52" cy="15" r="1.4"/></g>`;
 if(eq.includes("horn"))acc+=`<path d="M46 26L50 4L54 26Z" fill="#ff9ad5" stroke="#d96bb0" stroke-width="1.5"/>`;
+if(eq.includes("horn"))acc+=`<path d="M47 20L53 17M48 14L52 12" stroke="#fff" stroke-width="2"/>`;
 if(eq.includes("helm"))acc+=`<path d="M27 38Q27 14 50 14Q73 14 73 38Z" fill="#aab4bd"/><rect x="26" y="34" width="48" height="6" rx="3" fill="#7d8992"/><path d="M50 14V6" stroke="#e8573c" stroke-width="5" stroke-linecap="round"/>`;
 const wing=eq.includes("wings")?`<path d="M30 76Q2 54 8 98Q22 90 30 102Z M70 76Q98 54 92 98Q78 90 70 102Z" fill="#dff3ff" stroke="#8fc8ea" stroke-width="2"/>`:"";
 if(eq.includes("mester"))acc+=`<circle cx="50" cy="86" r="8" fill="#ffd34a" stroke="#c98f00" stroke-width="2"/><path d="M50 80L52 85L57 85L53 88L55 93L50 90L45 93L47 88L43 85L48 85Z" fill="#c98f00"/>`;
-if(eq.includes("flower"))acc+=`<circle cx="66" cy="30" r="5" fill="#ff7bb0"/><circle cx="66" cy="30" r="2" fill="#ffe27a"/>`;
+if(eq.includes("flower"))acc+=[0,72,144,216,288].map(a=>`<circle cx="66" cy="25.5" r="3.6" fill="#ff7bb0" transform="rotate(${a} 66 30)"/>`).join("")+`<circle cx="66" cy="30" r="3" fill="#ffe27a"/>`;
 let hnd="";if(k.hand&&k.xp&&skVisK(k,k.hand)){const t=tr(k,k.hand);if(t>=0)hnd=`<circle cx="81" cy="96" r="14" fill="${TC[t]}" opacity=".45"/><text x="81" y="104" font-size="22" text-anchor="middle">${SK[k.hand].e}</text>`}
 const ink=`stroke="#2b2b4a" stroke-width="1.6" stroke-linejoin="round"`;
 const legs=`<ellipse cx="50" cy="115" rx="27" ry="4" fill="#0002"/><g ${ink}><rect x="38" y="92" width="10" height="20" rx="4" fill="#3d4f7c"/><rect x="52" y="92" width="10" height="20" rx="4" fill="#3d4f7c"/><path d="M35 117Q35 107 43 107T50 117Z M50 117Q50 107 58 107T65 117Z" fill="#8a4a1f"/></g>`;
@@ -135,30 +136,10 @@ if(eq.includes("scarf"))acc+=`<path d="M56 70L63 70L66 86L58 87Z" fill="#ffcf4a"
 if(eq.includes("cap"))acc+=`<circle cx="50" cy="21" r="3" fill="#2a5db8"/><path d="M34 31Q40 24 46 22" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>`;
 if(eq.includes("helm"))acc+=`<path d="M33 29Q38 19 46 18" stroke="#fff" stroke-width="2.5" fill="none"/>`;
 if(eq.includes("wiz"))acc+=`<path d="M45 24l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5Z" fill="#ffd34a"/>`;
+if(k.only){const V={cap:"23 8 58 40",flower:"58 22 16 16",bow:"55 18 22 20",scarf:"32 60 36 30",glass:"34 38 32 18",mask:"28 38 44 17",cape:"16 66 68 54",wiz:"22 0 56 42",wings:"2 58 96 48",crown:"29 3 42 26",pirate:"14 -3 76 46",halo:"31 5 38 14",horn:"41 1 18 28",helm:"23 0 54 43",mester:"40 76 20 20"};return`<svg viewBox="${V[k.only]}" width="${w}" height="${w}" style="flex:none">${wg}${cp}<g ${ink}>${acc}</g></svg>`}
 return `<svg viewBox="0 0 100 120" width="${w}" height="${w*1.2}" style="flex:none">${wg}${cp}${back}${legs}${body}${head}${hair}${face}<g ${ink}>${acc}</g>${hnd}</svg>`}
-const PC={ham:["#e8a95c","o"],bun:["#ffffff","l"],cat:["#f29a45","p"],dog:["#e9bd86","d"],tur:["#8fd169","n"],dra:["#6cbc4c","h"],chk:["#ffe05c","n"],frog:["#6fcf6a","n"],hog:["#e9c9a0","o"],fox:["#f0772f","p"],pan:["#ffffff","o"],owl:["#a9774a","p"],uni:["#ffffff","p"],fen:["#ff8a2b","n"]};
-function petImg(id,l,w){const [c,e]=PC[id]||PC.cat,K='stroke="#2b2b4a" stroke-width="5" stroke-linejoin="round"',P=(d,f)=>`<path d="${d}" fill="${f}" ${K}/>`,O=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${K}/>`,dk=id=="pan"?"#2b2b4a":id=="dog"?"#8a5a3b":c;
-let s="";
-if(id=="dra")s+=P("M60 165L5 105L20 150L0 165L55 195ZM140 165L195 105L180 150L200 165L145 195Z","#f29a45");
-if(id=="fen")s+=P("M60 190Q0 170 15 90Q35 130 60 130ZM140 190Q200 170 185 90Q165 130 140 130ZM80 45Q70 0 100 5Q95 20 120 0Q135 30 115 48Z","#ffc928");
-if(id=="hog")s+=P("M25 150L5 130L28 115L12 85L42 80L38 45L70 55L85 22L105 48L135 25L140 60L172 55L165 88L195 95L172 120L192 145L165 155Z","#7a5230");
-if(id=="tur")s+=O(100,170,85,55,"#3f9e55")+P("M45 150Q100 125 155 150","none");
-s+=O(100,180,55,50,c)+O(72,224,24,13,dk)+O(128,224,24,13,dk);
-if(e=="p")s+=P("M42 90L38 18L95 52ZM158 90L162 18L105 52Z",c);
-if(e=="l")s+=O(70,35,20,55,c)+O(130,35,20,55,c)+`<g fill="#f6b7c4"><ellipse cx="70" cy="38" rx="9" ry="38"/><ellipse cx="130" cy="38" rx="9" ry="38"/></g>`;
-if(e=="o")s+=O(50,50,24,24,dk)+O(150,50,24,24,dk);
-if(e=="h")s+=P("M55 60L48 10L90 42ZM145 60L152 10L110 42Z","#ffd65c");
-if(id=="frog")s+=O(65,45,27,27,c)+O(135,45,27,27,c);
-s+=O(100,100,66,62,c);
-if(e=="d")s+=P("M50 55Q5 55 15 135Q45 150 58 90ZM150 55Q195 55 185 135Q155 150 142 90Z",dk);
-if(id=="pan")s+=`<g fill="#2b2b4a"><ellipse cx="72" cy="98" rx="24" ry="28"/><ellipse cx="128" cy="98" rx="24" ry="28"/></g>`;
-if(id=="owl")s+=O(74,98,27,27,"#fff4e0")+O(126,98,27,27,"#fff4e0");
-if(id=="uni")s+=P("M88 45L100 -5L112 45Z","#ffd65c")+P("M50 55Q10 90 30 165Q55 120 62 75Z","#ff9ad5");
-s+=[74,126].map(x=>`<circle cx="${x}" cy="98" r="15" fill="#2b1a0f" stroke="#fff" stroke-width="${id=="pan"?3:0}"/><circle cx="${x+5}" cy="92" r="6" fill="#fff"/><circle cx="${x<100?x-12:x+12}" cy="125" r="11" fill="#f27a7a" opacity=".45"/>`).join("");
-s+=["chk","owl","fen"].includes(id)?P("M84 115L116 115L100 140Z","#f29a1f"):`<ellipse cx="100" cy="122" rx="10" ry="7" fill="#2b2b4a"/><path d="M82 136Q91 148 100 134Q109 148 118 136" stroke="#2b2b4a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-if(l>=3)s+=P("M55 154Q100 176 145 154L140 172Q100 192 60 172Z","#3d7be0")+O(100,186,11,11,"#ffc928");
-if(l>=5)s+=P("M68 42L74 0L90 24L100 -8L110 24L126 0L132 42Z","#ffc928");
-return`<svg viewBox="0 -15 200 260" width="${w}" height="${w*1.3}" style="vertical-align:middle">${s}</svg>`}
+function itemIcon(k,it){return it.id=="pirate"?av({...k,eq:["pirate"],hand:"",only:"pirate"},44):`<span style="font-size:30px">${it.e}</span>`}
+function petImg(id,l,w){return`<span style="font-size:${w*.85}px;line-height:1.2">${PETS.find(x=>x.id==id).e}</span>`}
 function toast(m){if(/szint/.test(m))confetti();const d=document.createElement("div");d.className="toast";d.innerHTML=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}
 function nav(){return`<nav>${[["home","🧒","Profil"],["q","📜","Feladatok"],["inv","🎒","Táska"],["shop","🛍️","Bolt"],["par","🔑","Szülő"]].map(a=>`<button class="${tab==a[0]||tab=="kal"&&a[0]=="home"?"on":""}" onclick="tab='${a[0]}';R()"><b>${a[1]}</b>${a[2]}</button>`).join("")}</nav>`}
 function creator(){const d=draft;
@@ -172,7 +153,7 @@ ${d.eid?"":`<input id="nm" maxlength="24" placeholder="Hős neve" value="${esc(d
 <p class="mut" style="margin:10px 0 6px">Ruha színe</p><div class="row" style="flex-wrap:wrap">${sw(CL,"cl")}</div></div>
 ${d.eid?wardrobe():""}
 ${d.eid?`<button style="width:100%" onclick="saveLook()">Mentés</button><button class="alt" style="width:100%;margin-top:8px" onclick="draft=null;R()">Mégsem</button>`:`<button style="width:100%" onclick="mk()">Indulhat a kaland!</button>${S.kids.length?`<button class="alt" style="width:100%;margin-top:8px" onclick="draft=null;R()">Mégsem</button>`:""}`}`}
-function wardrobe(){const k=fk(draft.eid);return`<div class="card"><h3 style="margin-bottom:8px">👕 Ruhatár</h3>${k.owned.length?`<div class="grid">${k.owned.map(id=>{const it=SHOP.find(x=>x.id==id),on=k.eq.includes(id);return`<button class="alt ${on?"on":""}" onclick="eqp('${id}')"><div style="font-size:30px">${it.e}</div>${it.n}<div class="mut">${on?"Viseled":"Felveszem"}</div></button>`}).join("")}</div>`:`<p class="mut">Még üres. Nézz be a boltba!</p>`}</div>`}
+function wardrobe(){const k=fk(draft.eid);return`<div class="card"><h3 style="margin-bottom:8px">👕 Ruhatár</h3>${k.owned.length?`<div class="grid">${k.owned.map(id=>{const it=SHOP.find(x=>x.id==id),on=k.eq.includes(id);return`<button class="alt ${on?"on":""}" onclick="eqp('${id}')"><div>${itemIcon(k,it)}</div>${it.n}<div class="mut">${on?"Viseled":"Felveszem"}</div></button>`}).join("")}</div>`:`<p class="mut">Még üres. Nézz be a boltba!</p>`}</div>`}
 const BOSS=[["Tüzes","#d9482b","🔥"],["Jeges","#3d9bd9","❄️"],["Erdei","#3f9e55","🍃"]];
 const BHP=200,BMIN=50,BWIN=300,bdmg=m=>({5:3,15:10,30:20,60:40}[m]||Math.round(m*2/3));
 function boss(){const w=wk(Date.now());if(!S.boss||S.boss.wk!=w){S.boss={wk:w,n:S.boss?S.boss.n+1:0,dmg:{},log:[],won:false};save()}return S.boss}
@@ -226,7 +207,7 @@ h+=allQ().filter(q=>vis(k,q)).map(q=>`<div class="card row"><span style="font-si
 if(tab=="inv"){
 h+=`<h2>Táska</h2>${toolsView(k)}${petsView(k)}${giftsView(k)}`}
 if(tab=="shop"){
-h+=`<h2>Bolt</h2><h3 style="margin:4px 0">Egyenleged: 🪙 ${k.coins}</h3><p class="mut">Ruhák: csak látvány. Kis társak: bónusz XP (lent). Jutalmak: valódi dolgok, amiket a szülő ad át. Egyes ruhák és kis társak magasabb hős szinttől nyílnak.</p>`+SHOP.filter(it=>!it.x).map(it=>{const has=k.owned.includes(it.id);return`<div class="card row"><span style="font-size:30px">${it.e}</span><div class="g"><b>${it.n}</b><div class="mut">🪙 ${it.p}${gate(it.id)>hlv(k)?` · 🔒 ${gate(it.id)}. hős szinttől`:""}</div></div><button ${has||k.coins<it.p||gate(it.id)>hlv(k)?"disabled":""} onclick="buy('${it.id}')">${has?"Megvan":"Megveszem"}</button></div>`}).join("")+shopMore(k)}
+h+=`<h2>Bolt</h2><h3 style="margin:4px 0">Egyenleged: 🪙 ${k.coins}</h3><p class="mut">Ruhák: csak látvány. Kis társak: bónusz XP (lent). Jutalmak: valódi dolgok, amiket a szülő ad át. Egyes ruhák és kis társak magasabb hős szinttől nyílnak.</p>`+SHOP.filter(it=>!it.x).map(it=>{const has=k.owned.includes(it.id);return`<div class="card row">${itemIcon(k,it)}<div class="g"><b>${it.n}</b><div class="mut">🪙 ${it.p}${gate(it.id)>hlv(k)?` · 🔒 ${gate(it.id)}. hős szinttől`:""}</div></div><button ${has||k.coins<it.p||gate(it.id)>hlv(k)?"disabled":""} onclick="buy('${it.id}')">${has?"Megvan":"Megveszem"}</button></div>`}).join("")+shopMore(k)}
 if(tab=="par"){
 if(!unlocked)h+=`<h2>Szülői rész</h2><div class="card"><p class="mut" style="margin-top:0">Szülői PIN-kód:</p><input id="pin" type="password" inputmode="numeric" placeholder="PIN"><button style="margin-top:8px" onclick="if(pin.value==S.pin){unlocked=true;R()}else toast('Hibás PIN')">Belépés</button></div>`;
 else{const all=S.kids.flatMap(x=>x.pend.map(p=>({x,p})));
