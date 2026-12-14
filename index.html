@@ -97,13 +97,13 @@ const base=`<path d="M28 45Q28 20 50 20Q72 20 72 45Q62 32 50 32Q38 32 28 45Z" fi
 if(k.hs==0)hair=base;
 if(k.hs==1){back=`<rect x="25" y="38" width="11" height="44" rx="5" fill="${h}"/><rect x="64" y="38" width="11" height="44" rx="5" fill="${h}"/>`;hair=base}
 if(k.hs==2)hair=base+`<circle cx="50" cy="14" r="9" fill="${h}"/>`;
-if(k.hs==3)hair=`<path d="M27 46L28 22L38 32L45 16L52 31L61 17L66 32L74 24L73 46Q62 32 50 32Q38 32 27 46Z" fill="${h}"/>`;
+if(k.hs==3)hair=`<path d="M27 45L26 20L37 25L45 14L52 24L61 15L66 25L75 21L73 45Q62 34 50 34Q38 34 27 45Z" fill="${h}"/>`;
 if(k.hs==4){back=`<path d="M66 28Q94 22 90 62Q80 52 72 46Z" fill="${h}"/>`;hair=base+`<circle cx="68" cy="29" r="3.5" fill="#e8573c"/>`}
 if(k.hs==5){back=`<path d="M30 40Q12 48 16 78Q24 66 32 52Z M70 40Q88 48 84 78Q76 66 68 52Z" fill="${h}"/>`;hair=base+`<circle cx="30" cy="41" r="3.5" fill="#ff5c9a"/><circle cx="70" cy="41" r="3.5" fill="#ff5c9a"/>`}
 if(k.hs==6)hair=base+`<g fill="${h}"><circle cx="32" cy="30" r="8"/><circle cx="42" cy="22" r="8"/><circle cx="54" cy="21" r="8"/><circle cx="65" cy="27" r="8"/><circle cx="72" cy="39" r="7"/><circle cx="28" cy="40" r="7"/></g>`;
 if(k.hs==7){back=`<path d="M26 38Q22 72 36 72L38 44Z M74 38Q78 72 64 72L62 44Z" fill="${h}"/>`;hair=base+`<path d="M30 36Q50 28 70 36L70 41Q50 34 30 41Z" fill="${h}"/>`}
 if(k.hs==8)hair=`<path d="M28 46Q27 20 50 19Q73 20 72 44Q68 34 58 30Q46 40 28 46Z" fill="${h}"/>`;
-if(k.hs==9)hair=`<path d="M29 38Q29 24 50 24Q71 24 71 38Q61 32 50 32Q39 32 29 38Z" fill="${k.hc}"/>`
+if(k.hs==9)hair=`<path d="M28 42Q27 22 50 22Q73 22 72 42Q63 33 50 33Q37 33 28 42Z" fill="${h}"/>`;
 const cape=eq.includes("cape")?`<path d="M30 70L18 118L82 118L70 70Z" fill="#c23b5b"/>`:"";
 let acc="";
 if(eq.includes("scarf"))acc+=`<path d="M58 68L66 88L58 89L52 70Z" fill="#ffcf4a" stroke="#d99b16" stroke-width="1.2"/><path d="M56 76L63 75M57 82L64 81" stroke="#e8573c" stroke-width="2"/><rect x="33" y="64" width="34" height="8" rx="4" fill="#ffcf4a" stroke="#d99b16" stroke-width="1.2"/>`;
