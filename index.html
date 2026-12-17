@@ -152,7 +152,7 @@ h:(m,a,d)=>`<path d="M63 24L56 20L57 28Z M63 24L70 20L69 28Z" fill="#ff7aa8" ${I
 em:(m,a,d)=>`<path d="M44 66L50 75L56 66Z" fill="#fff" ${INK}/><path d="M42 66L52 79L49 81L40 67Z M58 66L48 79L51 81L60 67Z" fill="#ff7aa8" ${INK}/><path d="M37 83H63V90H37Z" fill="${a}" ${INK}/><path d="M37 83H41.3V86.5H37ZM45.6 83H50V86.5H45.6ZM54.3 83H58.6V86.5H54.3ZM41.3 86.5H45.6V90H41.3ZM50 86.5H54.3V90H50ZM58.6 86.5H63V90H58.6Z" fill="#fff"/><path d="M37 86.5H63" stroke="#46a34c" stroke-width="1.8"/><circle cx="50" cy="86.5" r="1.8" fill="#8fd694"/><path d="M34 66H41L38 100H28Z M66 66H59L62 100H72Z" fill="${d}" ${INK}/>`},
 {id:"roh",n:"Sebes róka",e:"🦊",m:"#f08a2c",a:"#2f9ee6",d:"#ffffff",t:1.3,sk:0,
 h:(m,a,d)=>`<path d="M29 32L26 10L42 22Z M71 32L74 10L58 22Z" fill="${m}" ${INK}/><path d="M31 28L30 16L38 23Z M69 28L70 16L62 23Z" fill="${d}"/><rect x="28" y="33" width="44" height="5" fill="${a}"/>`,
-em:(m,a,d)=>`<ellipse cx="50" cy="76.5" rx="6.5" ry="7.8" fill="#fff"/>`},
+em:(m,a,d)=>`<ellipse cx="50" cy="76.5" rx="6.5" ry="7.8" fill="#fff"/>`}];
 const LV={ubo:15,sar:20,hor:15,lov:1,her:1,din:3,cuk:3,nin:5,uni:5,kal:7,jeg:7,kat:9,pop:9,bos:12,roh:12,kim:15,spider:15,hlk:15,tan:15,hk:15};const PN=["fejfedő","felső","alsó","cipő"],PT=["h","b","l","s"],PP=[120,100,70,50],VX={},SETG={};
 SETS.forEach(S=>{S.ids=PT.map(t=>S.id+"_"+t);S.ids.forEach((id,i)=>{SHOP.push({id,n:S.n+" "+PN[i],e:S.e,p:S.pp?S.pp[i]:Math.round(PP[i]*S.t/5)*5,t:PT[i],s:1});SETG[id]=LV[S.id]||1});
 VX[S.id+"_h"]="20 0 60 50";VX[S.id+"_b"]="22 60 56 44";VX[S.id+"_l"]="26 86 48 30";VX[S.id+"_s"]="30 102 40 18"});
