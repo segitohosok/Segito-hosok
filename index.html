@@ -219,6 +219,7 @@ if(k.only){const V={...VX,kal_h:"14 -3 76 46",cap:"23 8 58 40",flower:"58 22 16 
 return `<svg viewBox="0 0 100 120" width="${w}" height="${w*1.2}" style="flex:none">${wg}${cp}${SL.h?"":back}${legs}${body}${SL.b}${SL.l}${SL.s}${head}${SL.h?"":hair}${face}<g ${ink}>${acc}</g>${SL.h}${hnd}</svg>`}
 
 
+
 function itemIcon(k,it){return av({...k,eq:[it.id],hand:"",only:it.id},44)}
 function petImg(id,l,w){return`<span style="font-size:${w*.85}px;line-height:1.2">${PETS.find(x=>x.id==id).e}</span>`}
 function toast(m){if(/szint/.test(m))confetti();const d=document.createElement("div");d.className="toast";d.innerHTML=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}
