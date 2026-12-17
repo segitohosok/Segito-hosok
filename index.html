@@ -216,7 +216,8 @@ if(cp)cp=`<g ${ink}>${cape}</g><path d="M36 78L27 115M64 78L73 115M50 100V116" s
 if(wg)wg=`${wing}<path d="M26 80L12 94M29 88L18 98M74 80L88 94M71 88L82 98" stroke="#8fc8ea" stroke-width="2" fill="none"/>`;
 if(k.only){const V={...VX,kal_h:"14 -3 76 46",cap:"23 8 58 40",flower:"58 22 16 16",bow:"55 18 22 20",scarf:"32 60 36 30",glass:"34 38 32 18",mask:"28 38 44 17",cape:"16 66 68 54",wiz:"22 0 56 42",santa:"22 0 56 42",bunny:"28 0 44 32",pumpkin:"25 4 50 34",wreath:"26 24 48 16",snorkel:"25 10 56 32",wings:"2 58 96 48",crown:"29 3 42 26",pirate:"14 -3 76 46",halo:"31 5 38 14",horn:"41 1 18 28",helm:"23 0 54 43",mester:"40 76 20 20"};return`<svg viewBox="${V[k.only]}" width="${w}" height="${w}" style="flex:none">${wg}${cp}<g ${ink}>${acc}${SL.b}${SL.l}${SL.s}${SL.h}</g></svg>`}
 
-return `<svg viewBox="0 0 100 120" width="${w}" height="${w*1.2}" style="flex:none">${wg}${cp}${eq.includes("spider")?"":back}${legs}${body}${SL.b}${SL.l}${SL.s}${head}${eq.includes("spider")||eq.includes("lov")?"":hair}${face}<g ${ink}>${acc}</g>${SL.h}${hnd}</svg>`}
+return `<svg viewBox="0 0 100 120" width="${w}" height="${w*1.2}" style="flex:none">${wg}${cp}${SL.h?"":back}${legs}${body}${SL.b}${SL.l}${SL.s}${head}${SL.h?"":hair}${face}<g ${ink}>${acc}</g>${SL.h}${hnd}</svg>`}
+
 
 function itemIcon(k,it){return av({...k,eq:[it.id],hand:"",only:it.id},44)}
 function petImg(id,l,w){return`<span style="font-size:${w*.85}px;line-height:1.2">${PETS.find(x=>x.id==id).e}</span>`}
