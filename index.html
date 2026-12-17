@@ -162,9 +162,10 @@ function eqSlot(k,id){const t=SHOP.find(x=>x.id==id)?.t;if(t)k.eq=k.eq.filter(y=
 
 function setL(eq,k){const o={h:"",b:"",l:"",s:""};SETS.forEach(S=>{const{m,a,d}=S;
 if(eq.includes(S.id+"_h"))o.h+=S.h(m,a,d,k.g=="f");
-if(eq.includes(S.id+"_b"))o.b+=S.tp?S.tp:(k.g=="f"?`<path d="M37 66Q50 64 63 66L60 83L72 100Q50 104 28 100L40 83Z" fill="${m}" ${INK}/><g transform="rotate(24 34.75 72)"><rect x="31" y="69" width="7.5" height="13" rx="3.7" fill="${S.sl||m}" ${INK}/></g><g transform="rotate(-24 65.25 72)"><rect x="61.5" y="69" width="7.5" height="13" rx="3.7" fill="${S.sl||m}" ${INK}/></g>`:`<path d="M29 66Q50 63 71 66L64 98Q50 100 36 98Z" fill="${m}" ${INK}/><g transform="rotate(22 29 72)"><rect x="24" y="69" width="10" height="14" rx="5" fill="${S.sl||m}" ${INK}/></g><g transform="rotate(-22 71 72)"><rect x="66" y="69" width="10" height="14" rx="5" fill="${S.sl||m}" ${INK}/></g>`)+S.em(m,a,d,k.g=="f");
+if(eq.includes(S.id+"_b"))o.b+=S.tp?S.tp:(k.g=="f"?(S.sk?`<path d="M37 66Q50 64 63 66L60 83L72 100Q50 104 28 100L40 83Z" fill="${m}" ${INK}/>`:`<path d="M36 66Q50 64 64 66L62 92H38Z" fill="${m}" ${INK}/>`)+`<g transform="rotate(24 34.75 72)"><rect x="31" y="69" width="7.5" height="13" rx="3.7" fill="${S.sl||m}" ${INK}/></g><g transform="rotate(-24 65.25 72)"><rect x="61.5" y="69" width="7.5" height="13" rx="3.7" fill="${S.sl||m}" ${INK}/></g>`:`<path d="M29 66Q50 63 71 66L64 98Q50 100 36 98Z" fill="${m}" ${INK}/><g transform="rotate(22 29 72)"><rect x="24" y="69" width="10" height="14" rx="5" fill="${S.sl||m}" ${INK}/></g><g transform="rotate(-22 71 72)"><rect x="66" y="69" width="10" height="14" rx="5" fill="${S.sl||m}" ${INK}/></g>`)+S.em(m,a,d,k.g=="f");
 if(eq.includes(S.id+"_l"))o.l+=S.lp?S.lp:S.sk&&k.g=="f"?`<path d="M38 90H62L70 108Q50 113 30 108Z" fill="${m==="#ffffff"?d:m}" ${INK}/><rect x="38" y="88" width="24" height="5" fill="${a}"/>${S.lx||""}`:`<rect x="37" y="90" width="11" height="21" rx="4" fill="${d==="#ffffff"?m:d}" ${INK}/><rect x="52" y="90" width="11" height="21" rx="4" fill="${d==="#ffffff"?m:d}" ${INK}/><rect x="36" y="88" width="28" height="5" fill="${a}"/>`;
 if(eq.includes(S.id+"_s"))o.s+=S.sp||`<path d="M34 117Q34 106 42.5 106T50 117Z M50 117Q50 106 57.5 106T66 117Z" fill="${d==="#ffffff"?m:d}" ${INK}/><path d="M36 113H48M52 113H64" stroke="${a}" stroke-width="2"/>`});return o}
+
 
 
   let shopTab="set";
