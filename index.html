@@ -523,18 +523,19 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
     </div>
   </div>
 </div>
-
+  
+<script>window.onerror=function(m){alert("Hiba: "+m)};window.onunhandledrejection=function(e){alert("Hiba: "+(e.reason&&e.reason.message||e.reason))}</script>
 <script type="module">
-  <script>window.onerror=function(m){alert("Hiba: "+m)};window.onunhandledrejection=function(e){alert("Hiba: "+(e.reason&&e.reason.message||e.reason))}</script>
+  
 const FB_VER = "10.14.1";
-const FB_BASE = "https://gstatic.com/firebasejs/10.14.1/";
+const FB_BASE = "https://www.gstatic.com/firebasejs/10.14.1/";
 const { initializeApp } = await import(FB_BASE + "firebase-app.js");
 const { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, deleteUser } = await import(FB_BASE + "firebase-auth.js");
 const { getFirestore, doc, setDoc, onSnapshot, deleteDoc } = await import(FB_BASE + "firebase-firestore.js");
 
 const firebaseConfig = {
   apiKey: "AIzaSyAruxWrenmgnJJZTyHDhlmeKRv6sJnrCxk",
-  authDomain: "https://firebaseapp.com",
+  authDomain: "segito-hosok" + ".firebaseapp.com",
   projectId: "segito-hosok",
   storageBucket: "segito-hosok.firebasestorage.app",
   messagingSenderId: "808259142056",
