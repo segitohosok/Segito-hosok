@@ -526,7 +526,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 
 <script type="module">
 const FB_VER = "10.14.1";
-const FB_BASE = "https://gstatic.com" + FB_VER + "/";
+const FB_BASE = "https://gstatic.com/firebasejs/" + FB_VER + "/";
 const { initializeApp } = await import(FB_BASE + "firebase-app.js");
 const { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, deleteUser } = await import(FB_BASE + "firebase-auth.js");
 const { getFirestore, doc, setDoc, onSnapshot, deleteDoc } = await import(FB_BASE + "firebase-firestore.js");
@@ -610,7 +610,7 @@ onAuthStateChanged(auth, (user) => {
           remoteLock = true;
           Object.assign(S, remote);
           localStorage.setItem("sh1", JSON.stringify(S));
-          if(typeof render === "function") render();
+          R();
           remoteLock = false;
         }
       } else if(S.kids && S.kids.length > 0){
