@@ -525,18 +525,21 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </div>
 
 <script type="module">
-import { initializeApp } from "https://gstatic.com";
-import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, deleteUser } from "https://gstatic.com";
-import { getFirestore, doc, setDoc, onSnapshot, deleteDoc } from "https://gstatic.com";
+const FB_VER = "10.14.1";
+const FB_BASE = "https://gstatic.com" + FB_VER + "/";
+const { initializeApp } = await import(FB_BASE + "firebase-app.js");
+const { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, deleteUser } = await import(FB_BASE + "firebase-auth.js");
+const { getFirestore, doc, setDoc, onSnapshot, deleteDoc } = await import(FB_BASE + "firebase-firestore.js");
 
 const firebaseConfig = {
   apiKey: "AIzaSyAruxWrenmgnJJZTyHDhlmeKRv6sJnrCxk",
-  authDomain: "https://firebaseapp.com",
+  authDomain: "segito-hosok" + ".firebaseapp.com",
   projectId: "segito-hosok",
-  storageBucket: "segito-hosok.firebasestorage.app",
+  storageBucket: "segito-hosok" + ".firebasestorage.app",
   messagingSenderId: "808259142056",
   appId: "1:808259142056:web:e44792a2f9bbf8f7d15d9d"
 };
+
 
 
 const app = initializeApp(firebaseConfig);
