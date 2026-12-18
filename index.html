@@ -284,6 +284,7 @@ function questButton(k){if(hlv(k)<5)return`<button disabled style="width:100%;ma
 function mk(){const d=draft;if(!d.name.trim()){toast("Adj nevet a hősnek!");return}
 S.kids.push({...d,id:Date.now(),xp:{},coins:0,owned:[],eq:[],pend:[],news:[]});S.cur=S.kids.length-1;draft=null;tab="home";save();R()}
 function newDraft(){draft={name:"",g:"f",hs:1,hc:HC[1],sk:SKN[2],cl:CL[1]}}
+function fbShow(){const p=document.getElementById("fbPanel");if(p)p.style.display=(tab=="par"&&unlocked)?"block":"none"}
 function R(){const a=document.getElementById("app");if(!S.pin){a.innerHTML=pinSetup();return}if(lastTab=="par"&&tab!="par")lockParent();lastTab=tab;if(tab!="inv")pedit=null;S.cq=S.cq||[];S.kids.forEach(k=>{k.pets=k.pets||[];k.pn=k.pn||{};k.px=k.px||{};k.claims=k.claims||[];k.st=k.st||{};k.hw=k.hw||{};k.tc=k.tc||0;if(k.tm==null)k.tm=k.tc*15;k.gt=k.gt||{};k.wg=k.wg||{};k.done=k.done||[];k.gifts=k.gifts||[];k.log=k.log||[];Object.keys(k.px).forEach(id=>{const c=20*hlv(k)*hlv(k)-1;if(k.px[id]>c)k.px[id]=c})});
 if(!S.kids.length&&!draft)newDraft();
 if(draft){a.innerHTML=creator();return}
@@ -312,7 +313,7 @@ if(!unlocked)h+=`<h2>Szülői rész</h2><div class="card"><p class="mut" style="
 else{const all=S.kids.flatMap(x=>x.pend.map(p=>({x,p})));
 h+=`<h2>Jóváhagyások</h2>`+(all.length?all.map(({x,p})=>`<div class="card"><b>${esc(x.name)}: ${p.i} ${esc(p.n)}</b><div class="mut">${p.m} perc · ${SK[p.s].n} · +${p.xp} XP</div><div class="row" style="margin-top:8px"><button onclick="ok(${x.id},${p.t})">Jóváhagyom ✔</button><button class="alt" onclick="no(${x.id},${p.t})">Elvetem</button></div></div>`).join(""):`<p class="mut">Nincs függő feladat.</p>`)+
 bossAdmin()+parExtra()+`<button class="alt" onclick="lockParent();R()">Kilépés</button>`}}
-a.innerHTML=h+nav();playFights();if(tab=="par"&&unlocked){gtype();qmode()}}
+a.innerHTML=h+nav();playFights();if(tab=="par"&&unlocked){gtype();qmode()}fbShow()}
 function rep(id){const q=allQ().find(x=>x.id==id),k=K();k.pend.push({t:Date.now(),n:q.n,i:q.i,s:q.s,m:dur,xp:(dur>=15?q.x:0)+dur,q:q.id});save();toast("Elküldve a szülőnek!<br>"+q.i+" "+esc(q.n));R()}
 const fk=id=>S.kids.find(x=>x.id==id);
 function ok(id,t){const k=fk(id),p=k.pend.find(x=>x.t==t);k.pend=k.pend.filter(x=>x.t!=t);
@@ -493,7 +494,7 @@ R();
 </script><script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script><!-- Szülői Felhő-szinkronizálás kártya -->
-<div id="fbPanel" class="card" style="max-width:480px;margin:14px auto;text-align:center">
+<div id="fbPanel" class="card" style="display:none;max-width:480px;margin:14px auto;text-align:center">
   <div id="fbOut">
     <div style="font-weight:bold;margin-bottom:4px">☁️ Eszközök közötti szinkronizálás</div>
     <div class="mut" style="font-size:13px;margin-bottom:10px">Lépj be szülőként, hogy a gyerekek pontjai és szettjei több telefonon/tableten is automatikusan frissüljenek!</div>
