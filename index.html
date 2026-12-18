@@ -525,6 +525,33 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
     </div>
   </div>
 </div>
+
+<!-- GDPR Adatvédelmi tájékoztató és Visszajelzés gomb -->
+<div style="text-align:center;margin:-90px auto 115px;font-size:13px;color:#64748b;position:relative;z-index:2">
+  <a href="#" onclick="document.getElementById('gdprM').style.display='flex';return false" style="color:#475569;text-decoration:underline">Adatvédelmi tájékoztató (GDPR)</a>
+  &nbsp;•&nbsp;
+  <a href="mailto:[segitohosok@gmail.com]?subject=Seg%C3%ADt%C5%91%20H%C5%91s%C3%B6k%20visszajelz%C3%A9s" style="color:#475569;text-decoration:underline">Hibabejelentés / Ötlet</a>
+</div>
+
+<!-- Felugró Adatvédelmi tájékoztató (EU Firebase + Helyi működés) -->
+<div id="gdprM" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:#0008;z-index:9999;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#fff;max-width:540px;width:100%;max-height:82vh;overflow-y:auto;border-radius:16px;padding:20px;font-size:14px;line-height:1.55;color:#1e293b;box-shadow:0 10px 25px #0004;text-align:left">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 style="margin:0">Adatvédelmi tájékoztató – Segítő Hősök</h3>
+      <button onclick="document.getElementById('gdprM').style.display='none'" style="border:none;background:#e2e8f0;border-radius:8px;padding:4px 10px;font-weight:bold;cursor:pointer">✕</button>
+    </div>
+    <p><strong>1. Adatkezelő:</strong> Tárnok Lajos, e-mail: segitohosok@gmail.com, weboldal: segitohosok.hu</p>
+    <p><strong>2. Kezelt adatok és adatminimalizálás:</strong> A Segítő Hősök nem kér be és nem tárol gyermekekről teljes nevet, születési dátumot, lakcímet vagy fényképet. Alapértelmezés szerint minden adat (keresztnév/becenév, feladatok, pontok, szülői PIN) kizárólag a felhasználó saját készülékén (<em>localStorage</em>) tárolódik.</p>
+    <p><strong>3. Opcionális felhő-szinkronizálás:</strong> Amennyiben a szülő belép Google-fiókjával vagy e-mail címével, a szülő e-mail címét és a családi játékállást az eszközök közötti szinkronizálás céljából titkosított, európai uniós szerveren (Google Firebase – Frankfurt, <code>europe-west3</code>) tároljuk. Az adatokat harmadik félnek reklámcélra soha nem adjuk át.</p>
+    <p><strong>4. Szülői hozzájárulás (GDPR 8. cikk):</strong> A 16 év alatti gyermekek adatait kizárólag a szülő (törvényes képviselő) önkéntes, előzetes hozzájárulásával kezeljük.</p>
+    <p><strong>5. Adatok módosítása és azonnali törlése:</strong> A szülő a Szülői fülön bármikor módosíthatja az adatokat, vagy a <strong>„Fiók és felhőadatok törlése (GDPR)”</strong> gombbal azonnal és véglegesen törölheti a teljes családi fiókot és minden mentett adatot a szerverről. Jogorvoslatért a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH, ugyfelszolgalat@naih.hu) fordulhat.</p>
+  </div>
+</div>
+
+
+
+
+  
   <script type="module">
 const FB_VER = "10.14.1";
 const FB_BASE = "https://www.gstatic.com/firebasejs/10.14.1/";
