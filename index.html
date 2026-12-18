@@ -180,7 +180,7 @@ function buySet(sid){const k=K(),S=SETS.find(x=>x.id==sid),miss=S.ids.filter(id=
 const HC=["#3b2a20","#8a5a2b","#e2b34a","#d9482b","#7b5cd6","#111111","#b8c0c8","#f3e3a0","#ff8fc4","#3d7be0","#39c9c0","#3fa34d"],SKN=["#fff0e3","#fbd9bd","#f0b98d","#c68a5c","#8a5a3b","#5b3a29"],CL=["#e8573c","#2e9e6b","#3d7be0","#f2a900","#a05bd6","#ff7bb0","#2bb3b3","#ff8a2b","#f4f4f0","#2b2b2b","#7fc4ff","#8c1f3a"];
 let S=load(),tab="home",draft=null,unlocked=false,dur=15,sel=null;
 function load(){try{return JSON.parse(localStorage.getItem("sh1"))||{kids:[],cur:0,pin:null}}catch(e){return{kids:[],cur:0,pin:null}}}
-function save(){try{localStorage.setItem("sh1",JSON.stringify(S))}catch(e){}}
+function save(){try{S._ts=Date.now();localStorage.setItem("sh1",JSON.stringify(S));if(window.fbSync)fbSync();}catch(e){}}
 const K=()=>S.kids[S.cur];
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MAXL=25,lvl=x=>Math.min(MAXL,1+Math.floor(Math.sqrt((x||0)/25))),need=l=>l*l*25;
@@ -492,4 +492,127 @@ autoBackup();
 R();
 </script><script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+</script><!-- Szülői Felhő-szinkronizálás kártya -->
+<div id="fbPanel" class="card" style="max-width:480px;margin:14px auto;text-align:center">
+  <div id="fbOut">
+    <div style="font-weight:bold;margin-bottom:4px">☁️ Eszközök közötti szinkronizálás</div>
+    <div class="mut" style="font-size:13px;margin-bottom:10px">Lépj be szülőként, hogy a gyerekek pontjai és szettjei több telefonon/tableten is automatikusan frissüljenek!</div>
+    <label style="display:flex;align-items:flex-start;gap:8px;text-align:left;font-size:12px;color:#475569;margin-bottom:10px;cursor:pointer">
+      <input type="checkbox" id="gdprChk" style="margin-top:2px">
+      <span>Kijelentem, hogy elmúltam 16 éves, a gyermek törvényes képviselője vagyok, és az <strong>Adatvédelmi tájékoztató</strong> szerint hozzájárulok a gyermekem becenevének és játékbeli haladásának kezeléséhez (GDPR 8. cikk).</span>
+    </label>
+    <button onclick="fbGoogle()" style="width:100%;margin-bottom:8px">🔑 Belépés / Regisztráció Google-fiókkal</button>
+    <details style="text-align:left;font-size:13px;margin-top:6px">
+      <summary style="cursor:pointer;color:#475569;text-align:center">Vagy belépés e-mail címmel és jelszóval</summary>
+      <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
+        <input id="fbEm" type="email" placeholder="Szülő e-mail címe">
+        <input id="fbPw" type="password" placeholder="Jelszó (min. 6 karakter)">
+        <div style="display:flex;gap:6px">
+          <button onclick="fbEmail(0)" style="flex:1">Belépés</button>
+          <button onclick="fbEmail(1)" class="alt" style="flex:1">Regisztráció</button>
+        </div>
+      </div>
+    </details>
+  </div>
+  <div id="fbIn" style="display:none">
+    <div style="font-weight:bold;color:#15803d;margin-bottom:4px">✅ Felhő-szinkronizálás aktív</div>
+    <div id="fbUserMail" class="mut" style="font-size:13px;margin-bottom:10px"></div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button onclick="fbLogout()" class="alt">Kijelentkezés</button>
+      <button onclick="fbDeleteAll()" style="background:#dc2626;color:#fff">🗑️ Fiók és felhőadatok törlése (GDPR)</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://gstatic.com";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, deleteUser } from "https://gstatic.com";
+import { getFirestore, doc, setDoc, onSnapshot, deleteDoc } from "https://gstatic.com";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAruxWrenmgnJJZTyHDhlmeKRv6sJnrCxk",
+  authDomain: "https://firebaseapp.com",
+  projectId: "segito-hosok",
+  storageBucket: "segito-hosok.firebasestorage.app",
+  messagingSenderId: "808259142056",
+  appId: "1:808259142056:web:e44792a2f9bbf8f7d15d9d"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let unsub = null, remoteLock = false;
+
+function chkGdpr(){
+  if(!document.getElementById("gdprChk").checked){
+    alert("Kérjük, előbb pipáld be a szülői hozzájárulási nyilatkozatot (GDPR)!");
+    return false;
+  }
+  return true;
+}
+
+window.fbGoogle = async () => {
+  if(!chkGdpr()) return;
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch(e){ alert("Belépési hiba: " + e.message); }
+};
+
+window.fbEmail = async (reg) => {
+  if(!chkGdpr()) return;
+  const em = document.getElementById("fbEm").value.trim();
+  const pw = document.getElementById("fbPw").value;
+  if(!em || pw.length < 6) return alert("Adj meg érvényes e-mail címet és legalább 6 karakteres jelszót!");
+  try {
+    if(reg) await createUserWithEmailAndPassword(auth, em, pw);
+    else await signInWithEmailAndPassword(auth, em, pw);
+  } catch(e){ alert("Hiba: " + e.message); }
+};
+
+window.fbLogout = () => signOut(auth);
+
+window.fbSync = async () => {
+  if(remoteLock || !auth.currentUser) return;
+  try {
+    await setDoc(doc(db, "families", auth.currentUser.uid), {
+      data: JSON.stringify(S),
+      updatedAt: Date.now()
+    });
+  } catch(e){ console.error("Szinkron hiba:", e); }
+};
+
+window.fbDeleteAll = async () => {
+  if(!auth.currentUser) return;
+  if(!confirm("Biztosan véglegesen törlöd a szülői fiókot és az összes gyermeki adatot a szerverről? Ez nem vonható vissza!")) return;
+  try {
+    const u = auth.currentUser;
+    await deleteDoc(doc(db, "families", u.uid));
+    await deleteUser(u);
+    alert("A fiókod és minden adatod véglegesen törölve lett a szerverről.");
+  } catch(e){ alert("A törléshez biztonsági okból kérjük, jelentkezz ki, majd lépj be újra, és kattints a törlésre!"); }
+};
+
+onAuthStateChanged(auth, (user) => {
+  if(unsub){ unsub(); unsub = null; }
+  document.getElementById("fbOut").style.display = user ? "none" : "block";
+  document.getElementById("fbIn").style.display = user ? "block" : "none";
+  if(user){
+    document.getElementById("fbUserMail").textContent = "Bejelentkezve: " + (user.email || "Szülői fiók");
+    const ref = doc(db, "families", user.uid);
+    unsub = onSnapshot(ref, (snap) => {
+      if(snap.exists()){
+        const remote = JSON.parse(snap.data().data);
+        if((remote._ts || 0) > (S._ts || 0)){
+          remoteLock = true;
+          Object.assign(S, remote);
+          localStorage.setItem("sh1", JSON.stringify(S));
+          if(typeof render === "function") render();
+          remoteLock = false;
+        }
+      } else if(S.kids && S.kids.length > 0){
+        fbSync();
+      }
+    });
+  }
+});
+</script>
+</body></html>
