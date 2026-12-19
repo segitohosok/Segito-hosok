@@ -600,8 +600,9 @@ window.fbGoogle = async () => {
   const prov = new GoogleAuthProvider();
   prov.setCustomParameters({ prompt: "select_account" });
   try { await signInWithPopup(auth, prov); }
-  catch(e){ alert("Belépési hiba: " + e.message); }
+  catch(e){ if(e.code !== "auth/cancelled-popup-request" && e.code !== "auth/popup-closed-by-user") alert("Belépési hiba: " + e.message); }
 };
+
 
 window.fbEmail = async (reg) => {
   if(!chkGdpr()) return;
