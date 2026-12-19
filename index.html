@@ -590,7 +590,9 @@ function chkGdpr(){
 
 window.fbGoogle = async () => {
   if(!chkGdpr()) return;
-  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  const prov = new GoogleAuthProvider();
+  prov.setCustomParameters({ prompt: "select_account" });
+  try { await signInWithPopup(auth, prov); }
   catch(e){ alert("Belépési hiba: " + e.message); }
 };
 
