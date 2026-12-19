@@ -24,7 +24,8 @@ select,input{font:inherit;padding:10px;border-radius:12px;border:2px solid var(-
 .bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:8px;transition:width .6s}
 .top{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .top button{padding:4px 10px;display:flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);border:2px solid var(--line)}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:2px solid var(--line);max-width:560px;margin:0 auto}
+nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:2px solid var(--line);max-width:560px;margin:0 auto}
+
 nav button{flex:1;background:transparent;color:var(--mut);padding:6px 2px;font-size:12px;line-height:1.1}
 nav button.on{color:var(--ink);background:var(--line);outline:0}nav b{display:block;font-size:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}.grid button,.grid .tool{min-width:0;overflow-wrap:anywhere;hyphens:auto;line-height:1.2}.grid button{font-size:14px;padding:10px 6px}
