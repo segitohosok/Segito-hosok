@@ -246,7 +246,7 @@ return `<svg viewBox="0 0 100 120" width="${w}" height="${w*1.2}" style="flex:no
 function itemIcon(k,it){return av({...k,eq:[it.id],hand:"",only:it.id},44)}
 function petImg(id,l,w){return`<span style="font-size:${w*.85}px;line-height:1.2">${PETS.find(x=>x.id==id).e}</span>`}
 function toast(m){if(/szint/.test(m))confetti();const d=document.createElement("div");d.className="toast";d.innerHTML=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}
-function nav(){return`<nav>${[["home","🧒","Profil"],["q","📜","Feladatok"],["inv","🎒","Táska"],["shop","🛍️","Bolt"],["par","🔑","Szülő"]].map(a=>`<button class="${tab==a[0]||tab=="kal"&&a[0]=="home"?"on":""}" onclick="tab='${a[0]}';R()"><b>${a[1]}</b>${a[2]}</button>`).join("")}</nav>`}
+function nav(){return`<nav>${[["home","🧒","Profil"],["q","📜","Feladatok"],["inv","🎒","Táska"],["shop","🛍️","Bolt"],["par","🔑","Szülő"]].map(a=>`<button class="${tab==a[0]||tab=="kal"&&a[0]=="home"?"on":""}" onclick="if('${a[0]}'!='par')lockParent();tab='${a[0]}';R()"><b>${a[1]}</b>${a[2]}</button>`).join("")}</nav>`}
 function creator(){const d=draft;
 const sw=(arr,key)=>arr.map((c,i)=>`<button class="sw ${d[key]==c||d[key]===i?"on":""}" style="background:${c}" onclick="draft.${key}=${typeof c=="string"?`'${c}'`:i};R()"></button>`).join("");
 return`<h2>${d.eid?"Kinézetem módosítása":"Új hős készítése"}</h2><div class="card row" style="align-items:flex-start">${av(d,130)}<div class="g">
