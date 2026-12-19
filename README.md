@@ -25,7 +25,7 @@ Ingyenes, reklámmentes játék családoknak: a gyerekek a valódi segítségük
 - Saját jutalmak, hős nevének módosítása, **mentés és visszaállítás** fájlból.
 
 ## Adatok
-Regisztráció nincs. Az adatok csak az adott eszköz böngészőjében tárolódnak, sehova nem kerülnek elküldésre, ezért a böngészőadatok törlésével elvesznek. Érdemes időnként fájlba menteni a Szülő fülön (Mentés és visszaállítás), és másik eszközre is ezzel lehet átvinni.
+Alapértelmezés szerint nincs kötelező regisztráció: az adatok csak az adott eszköz böngészőjében tárolódnak, és a böngészőadatok törlésével elvesznek (ilyenkor érdemes időnként fájlba menteni a Szülő fülön). Ha több készüléken (telefonon, tableten) is szeretnéd használni, lépj be a Szülő fülön Google-fiókkal vagy e-mail címmel, és az adatok automatikusan szinkronizálódnak!
 
 ## Kipróbálás
 Próbáljátok ki pár hétig, és írjátok meg, mi tetszett, és mi hiányzik!
