@@ -589,7 +589,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-let unsub = null, remoteLock = false;
+let unsub = null, remoteLock = false, gotFirst = false, remoteKids = 0;
 
 function chkGdpr(){
   if(!document.getElementById("gdprChk").checked){
@@ -622,7 +622,8 @@ window.fbEmail = async (reg) => {
 window.fbLogout = () => signOut(auth);
 
 window.fbSync = async () => {
-  if(remoteLock || !auth.currentUser) return;
+  if(remoteLock || !gotFirst || !auth.currentUser) return;
+  if(!(S.kids && S.kids.length) && remoteKids > 0) return;
   try {
     await setDoc(doc(db, "families", auth.currentUser.uid), {
       data: JSON.stringify(S),
@@ -644,6 +645,7 @@ window.fbDeleteAll = async () => {
 
 onAuthStateChanged(auth, (user) => {
   if(unsub){ unsub(); unsub = null; }
+  gotFirst = false; remoteKids = 0;
   document.getElementById("fbOut").style.display = user ? "none" : "block";
   document.getElementById("fbIn").style.display = user ? "block" : "none";
   if(user){
@@ -651,8 +653,11 @@ onAuthStateChanged(auth, (user) => {
     const ref = doc(db, "families", user.uid);
     let firstLoad = true;
     unsub = onSnapshot(ref, (snap) => {
+      gotFirst = true;
       if(snap.exists()){
         const remote = JSON.parse(snap.data().data);
+        remoteKids = (remote.kids || []).length;
+        if(!(S.kids && S.kids.length) && remoteKids > 0){ firstLoad = false; remoteLock = true; Object.assign(S, remote); localStorage.setItem("sh1", JSON.stringify(S)); R(); remoteLock = false; return; }
         if(firstLoad && S.kids && S.kids.length > 0 && (S._ts || 0) > (remote._ts || 0)){
           firstLoad = false;
           if(!confirm("Ezen az e-mail címen már van mentett család a felhőben! Felülírod a felhőben lévőt az ezen az eszközön lévő új adatokkal?\n\nOK = Igen, az új adatokat mentse fel\nMégse = Nem, töltse le a felhőben lévő régi családot")){
