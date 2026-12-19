@@ -635,18 +635,23 @@ onAuthStateChanged(auth, (user) => {
   if(user){
     document.getElementById("fbUserMail").textContent = "Bejelentkezve: " + (user.email || "Szülői fiók");
     const ref = doc(db, "families", user.uid);
+    let firstLoad = true;
     unsub = onSnapshot(ref, (snap) => {
       if(snap.exists()){
         const remote = JSON.parse(snap.data().data);
+        if(firstLoad && S.kids && S.kids.length > 0 && (S._ts || 0) > (remote._ts || 0)){
+          firstLoad = false;
+          if(!confirm("Ezen az e-mail címen már van mentett család a felhőben! Felülírod a felhőben lévőt az ezen az eszközön lévő új adatokkal?\n\nOK = Igen, az új adatokat mentse fel\nMégse = Nem, töltse le a felhőben lévő régi családot")){
+            remoteLock = true; Object.assign(S, remote); localStorage.setItem("sh1", JSON.stringify(S)); R(); remoteLock = false; return;
+          }
+          fbSync(); return;
+        }
+        firstLoad = false;
         if((remote._ts || 0) > (S._ts || 0)){
-          remoteLock = true;
-          Object.assign(S, remote);
-          localStorage.setItem("sh1", JSON.stringify(S));
-          R();
-          remoteLock = false;
+          remoteLock = true; Object.assign(S, remote); localStorage.setItem("sh1", JSON.stringify(S)); R(); remoteLock = false;
         }
       } else if(S.kids && S.kids.length > 0){
-        fbSync();
+        firstLoad = false; fbSync();
       }
     });
   }
