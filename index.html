@@ -172,7 +172,8 @@ em:(m,a,d)=>`<ellipse cx="50" cy="76.5" rx="6.5" ry="7.8" fill="#fff"/>`}];
 const LV={ubo:15,sar:20,hor:15,lov:1,her:1,din:3,cuk:3,nin:5,uni:5,kal:7,jeg:7,kat:9,pop:9,bos:12,roh:12,kim:15,spider:15,hlk:15,tan:15,hk:15};const PN=["fejfedő","felső","alsó","cipő"],PT=["h","b","l","s"],PP=[120,100,70,50],VX={},SETG={};
 SETS.forEach(S=>{S.ids=PT.map(t=>S.id+"_"+t);S.ids.forEach((id,i)=>{SHOP.push({id,n:S.n+" "+PN[i],e:S.e,p:S.pp?S.pp[i]:Math.round(PP[i]*S.t/5)*5,t:PT[i],s:1});SETG[id]=LV[S.id]||1});
 VX[S.id+"_h"]="20 0 60 50";VX[S.id+"_b"]="22 60 56 44";VX[S.id+"_l"]="26 86 48 30";VX[S.id+"_s"]="30 102 40 18"});
-["cap","wiz","crown","pirate","helm","santa","bunny","pumpkin","wreath"].forEach(id=>{const x=SHOP.find(y=>y.id==id);if(x)x.t="h"});
+["cap","wiz","crown","pirate","helm","santa","bunny","pumpkin","wreath","halo","horn"].forEach(id=>{const x=SHOP.find(y=>y.id==id);if(x)x.t="h"});
+Object.entries({glass:"f",mask:"f",snorkel:"f",cape:"k",wings:"k",scarf:"n",flower:"r",bow:"r"}).forEach(([id,t])=>{const x=SHOP.find(y=>y.id==id);if(x)x.t=t});
 function eqSlot(k,id){const t=SHOP.find(x=>x.id==id)?.t;if(t)k.eq=k.eq.filter(y=>SHOP.find(s=>s.id==y)?.t!=t);k.eq.push(id)}
 
 function setL(eq,k){const o={h:"",b:"",l:"",s:""};SETS.forEach(S=>{const{m,a,d}=S;
@@ -267,7 +268,7 @@ ${d.eid?"":`<input id="nm" maxlength="24" placeholder="Hős neve" value="${esc(d
 ${d.eid?wardrobe():""}
 ${d.eid?`<button style="width:100%" onclick="saveLook()">Mentés</button><button class="alt" style="width:100%;margin-top:8px" onclick="draft=null;R()">Mégsem</button>`:`<button style="width:100%" onclick="mk()">Indulhat a kaland!</button>${S.kids.length?`<button class="alt" style="width:100%;margin-top:8px" onclick="draft=null;R()">Mégsem</button>`:""}`}`}
 let wTab="h";
-function wardrobe(){const k=draft,own=k.owned.filter(id=>SHOP.find(x=>x.id==id)),T=[["h","Fejfedő"],["b","Felső"],["l","Alsó"],["s","Cipő"],[null,"Egyéb"]],cat=id=>SHOP.find(x=>x.id==id).t||null,cell=id=>{const it=SHOP.find(x=>x.id==id),on=k.eq.includes(id);return`<button class="alt ${on?"on":""}" onclick="eqpDraft('${id}')"><div>${itemIcon(k,it)}</div>${inm(k,it)}<div class="mut">${on?"Viseled":"Felveszem"}</div></button>`},cur=T.find(x=>x[0]===wTab)||T[0],ids=own.filter(id=>cat(id)===cur[0]);return`<div class="card"><h3 style="margin-bottom:8px">👕 Ruhatár</h3>${own.length?`<div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">${T.map(([t,n])=>`<button class="alt ${t===cur[0]?"on":""}" onclick="wTab=${t===null?"null":"'"+t+"'"};R()">${n} ${own.filter(id=>cat(id)===t).length}</button>`).join("")}</div>${ids.length?`<div class="grid">${ids.map(cell).join("")}</div>`:`<p class="mut">Ebből még nincs semmid.</p>`}`:`<p class="mut">Még üres. Nézz be a boltba!</p>`}</div>`}
+function wardrobe(){const k=draft,own=k.owned.filter(id=>SHOP.find(x=>x.id==id)),T=[["h","Fejfedő"],["b","Felső"],["l","Alsó"],["s","Cipő"],[null,"Egyéb"]],cat=id=>{const t=SHOP.find(x=>x.id==id).t;return["h","b","l","s"].includes(t)?t:null},cell=id=>{const it=SHOP.find(x=>x.id==id),on=k.eq.includes(id);return`<button class="alt ${on?"on":""}" onclick="eqpDraft('${id}')"><div>${itemIcon(k,it)}</div>${inm(k,it)}<div class="mut">${on?"Viseled":"Felveszem"}</div></button>`},cur=T.find(x=>x[0]===wTab)||T[0],ids=own.filter(id=>cat(id)===cur[0]);return`<div class="card"><h3 style="margin-bottom:8px">👕 Ruhatár</h3>${own.length?`<div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">${T.map(([t,n])=>`<button class="alt ${t===cur[0]?"on":""}" onclick="wTab=${t===null?"null":"'"+t+"'"};R()">${n} ${own.filter(id=>cat(id)===t).length}</button>`).join("")}</div>${ids.length?`<div class="grid">${ids.map(cell).join("")}</div>`:`<p class="mut">Ebből még nincs semmid.</p>`}`:`<p class="mut">Még üres. Nézz be a boltba!</p>`}</div>`}
 function eqpDraft(id){const i=draft.eq.indexOf(id);if(i>=0)draft.eq.splice(i,1);else{const it=SHOP.find(x=>x.id==id);if(it&&it.t)draft.eq=draft.eq.filter(x=>SHOP.find(y=>y.id==x)?.t!=it.t);draft.eq.push(id)}R()}
 const BOSS=[["Tüzes","#d9482b","🔥"],["Jeges","#3d9bd9","❄️"],["Erdei","#3f9e55","🍃"]];
 const BHP=250,BMIN=50,BWIN=300,bdmg=m=>({5:3,15:10,30:20,60:40}[m]||Math.round(m*2/3));
@@ -325,10 +326,10 @@ h+=`<h2>Táska</h2>${toolsView(k)}${petsView(k)}${giftsView(k)}`}
 if(tab=="shop"){
 h+=`<h2>Bolt</h2><h3 style="margin:4px 0">Egyenleged: 🪙 ${k.coins}</h3><p class="mut">Ruhák: csak látvány. Kis társak: bónusz XP (lent). Jutalmak: valódi dolgok, amiket a szülő ad át. Egyes ruhák és kis társak magasabb hős szinttől nyílnak.</p>`+shopTabs()+(shopTab=="set"?setShop(k):"")+(shopTab=="item"?SHOP.filter(it=>!it.x&&!it.s):[]).map(it=>{const has=k.owned.includes(it.id);return`<div class="card row">${itemIcon(k,it)}<div class="g"><b>${it.n}</b><div class="mut">🪙 ${it.p}${gate(it.id)>hlv(k)?` · 🔒 ${gate(it.id)}. hős szinttől`:""}</div></div><button ${has||k.coins<it.p||gate(it.id)>hlv(k)?"disabled":""} onclick="buy('${it.id}')">${has?"Megvan":"Megveszem"}</button></div>`}).join("")+(shopTab=="pet"?shopMore(k,"pet"):"")+(shopTab=="rew"?shopMore(k,"rew"):"")}
 if(tab=="par"){
-if(!unlocked)h+=`<h2>Szülői rész</h2><div class="card"><p class="mut" style="margin-top:0">Szülői PIN-kód:</p><input id="pin" type="password" inputmode="numeric" autocomplete="one-time-code" name="sh_pin_login" placeholder="PIN"><button style="margin-top:8px" onclick="if(pin.value==S.pin){unlocked=true;R()}else toast('Hibás PIN')">Belépés</button></div>`;
+if(!unlocked)h+=`<h2>Szülői rész</h2><div class="card"><p class="mut" style="margin-top:0">Szülői PIN-kód:</p><input id="pin" type="password" inputmode="numeric" autocomplete="one-time-code" name="sh_pin_login" placeholder="PIN"><button style="margin-top:8px" onclick="if(pinOk(pin.value)){unlocked=true;R()}">Belépés</button></div>`;
 else{const all=S.kids.flatMap(x=>x.pend.map(p=>({x,p})));
 h+=`<h2>Jóváhagyások</h2>`+(all.length?all.map(({x,p})=>`<div class="card"><b>${esc(x.name)}: ${p.i} ${esc(p.n)}</b><div class="mut">${p.m} perc · ${SK[p.s].n} · +${p.xp} XP</div><div class="row" style="margin-top:8px"><button onclick="ok(${x.id},${p.t})">Jóváhagyom ✔</button><button class="alt" onclick="no(${x.id},${p.t})">Elvetem</button></div></div>`).join(""):`<p class="mut">Nincs függő feladat.</p>`)+
-bossAdmin()+parExtra()+`<button class="alt" onclick="lockParent();R()">Kilépés</button>`}}
+bossAdmin()+parExtra()+`<button class="alt" onclick="lockParent();R()">Kilépés</button><p class="mut" style="text-align:center;font-size:12px;margin-top:14px">Verzió: ${VER}</p>`}}
 a.innerHTML=h+nav();playFights();if(tab=="par"&&unlocked){gtype();qmode()}fbShow()}
 function rep(id){const q=allQ().find(x=>x.id==id),k=K();k.pend.push({t:Date.now(),n:q.n,i:q.i,s:q.s,m:dur,xp:(dur>=15?q.x:0)+dur,q:q.id});save();toast("Elküldve a szülőnek!<br>"+q.i+" "+esc(q.n));R()}
 const fk=id=>S.kids.find(x=>x.id==id);
@@ -344,7 +345,7 @@ k.news.push(`⭐ +${p.xp} XP és 🪙 +${cn} a(z) „${esc(p.n)}” feladatért!
 if(a>b){const lr=lvlRewards(k,p.s,b,a);k.news.push(`🎉 ${SK[p.s].n}: ${a}. szint!`+(tier(a)>tier(b)?` Új eszköz: <b>${SK[p.s].t[tier(a)]}</b> ${SK[p.s].e}`:"")+lr);toast(`🎉 ${esc(k.name)}: ${SK[p.s].n} ${a}. szint!`)}
 k.log=(k.log||[]).concat([{t:p.t,n:p.n,i:p.i,s:p.s,x:p.xp,c:cn}]).slice(-100);bonus(k,p);if(hlv(k)>=5&&!boss().won)k.fights=(k.fights||[]).concat([{p}]);save();R()}
 function no(id,t){const k=fk(id);k.pend=k.pend.filter(x=>x.t!=t);save();R()}
-function buy(id){const k=K(),it=SHOP.find(x=>x.id==id);if(!it||it.x||k.coins<it.p||gate(id)>hlv(k))return;k.coins-=it.p;k.owned.push(id);eqSlot(k,id);save();toast(it.e+" "+it.n+" a tied!");R()}
+function buy(id){const k=K(),it=SHOP.find(x=>x.id==id);if(!it||it.x||k.coins<it.p||gate(id)>hlv(k))return;k.coins-=it.p;k.owned.push(id);save();toast(it.e+" "+it.n+" a tied! A ruhatárban veheted fel.");R()}
 function eqp(id){const k=K();k.eq=k.eq.includes(id)?k.eq.filter(x=>x!=id):[...k.eq,id];if(draft&&draft.eid==k.id)draft.eq=k.eq;save();R()}
 function petv(k){if(!k.pa)return`<div style="flex:none;width:96px"></div>`;const p=PETS.find(x=>x.id==k.pa),l=plv(k.px[k.pa]);return`<div style="flex:none;width:96px;text-align:center;overflow-wrap:anywhere"><div style="font-size:${26+Math.min(l,5)*3}px;line-height:1.1">${petImg(p.id,l,44+Math.min(l,5)*9)}</div><div style="font-size:12px;font-weight:700">${esc(k.pn[p.id]||p.n)}<br>${l}. szint${isX2(p.id)?"<br>🪙 2x":p.id=="owl"?"<br>📚 +20%":""}</div></div>`}
 function petBottom(k){if(!k.pa)return"";const id=k.pa,p=PETS.find(x=>x.id==id),x=k.px[id]||0,l=plv(x),L=hlv(k),t=m=>`<div class="mut" style="font-size:12px">${p.e} ${esc(k.pn[id]||p.n)} · ${m}</div>`;
@@ -370,12 +371,12 @@ a+=promoView()+giftView()+baseView();
 a+=`<h3 style="margin-top:14px">Saját feladat felvétele</h3><div class="card"><input id="qn" placeholder="Feladat neve (pl. Matek házi)"><div class="row" style="margin-top:8px"><select id="qs" style="flex:1">${Object.keys(SK).map(s=>`<option value="${s}">${SK[s].i} ${SK[s].n}</option>`).join("")}</select><input id="qx" type="number" value="10" min="1" style="width:80px"></div><details style="margin-top:8px"><summary class="mut">Haladó beállítások (sorozat, egyszeri, kinek)</summary><div class="row" style="margin-top:8px"><select id="qm" onchange="qmode()" style="flex:1"><option value="">Nincs sorozat</option><option value="d">🔥 Napi sorozat</option><option value="w">📅 Heti cél</option></select></div><div id="qw" class="row" style="margin-top:8px;display:none"><select id="qwn">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}"${n==3?" selected":""}>hetente ${n} napon</option>`).join("")}</select><input id="qwb" type="number" value="300" min="0" style="width:90px"><span class="mut">érme</span></div><label class="row mut" style="margin-top:8px"><input type="checkbox" id="qo" style="width:auto"> Egyszeri feladat (jóváhagyás után eltűnik)</label><p class="mut" style="margin:8px 0 4px">Kinek szóljon?</p>${kidChecks("qk")}</details><button style="margin-top:8px" onclick="addq()">Hozzáadás</button>${S.cq.map(q=>`<div class="row sp mut" style="margin-top:6px"><span>${q.i} ${esc(q.n)} · ${q.x} XP${qtag(q)}</span><button class="alt" onclick="delq(${q.id})">✕</button></div>`).join("")}</div>`;
 a+=`<h3 style="margin-top:14px">Jutalmak kezelése</h3><div class="card"><input id="rn" placeholder="Jutalom (pl. Fagyizás)"><div class="row" style="margin-top:8px"><input id="re" value="🍦" style="width:70px"><input id="rp" type="number" value="100" style="width:90px"><button onclick="addr()">Hozzáadás</button></div>${rw().map(r=>`<div class="row sp mut" style="margin-top:6px"><span>${esc(r.e)} ${esc(r.n)} · 🪙 ${r.p}</span><button class="alt" onclick="delr('${r.id}')">✕</button></div>`).join("")}</div>`;a+=hwView();
 if(S.kids.length)a+=`<h3 style="margin-top:14px">Hős nevének módosítása</h3><div class="card"><select id="rk">${S.kids.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select><div class="row" style="margin-top:8px"><input id="rnm" placeholder="Új név"><button onclick="renk()">Mentés</button></div></div>`;
-a+=`<div class="card"><p class="mut" style="margin-top:0">PIN módosítása:</p><div class="row"><input id="np" inputmode="numeric" placeholder="Új PIN"><button onclick="if(np.value.length>=4){S.pin=np.value;save();toast('PIN elmentve')}else toast('Legalább 4 számjegy')">Mentés</button></div></div>`;
+a+=`<div class="card"><p class="mut" style="margin-top:0">PIN módosítása:</p><div class="row"><input id="np" inputmode="numeric" placeholder="Új PIN"><button onclick="if(np.value.length>=4){S.pin=hp(np.value);save();toast('PIN elmentve')}else toast('Legalább 4 számjegy')">Mentés</button></div></div>`;
 h+=`<details class="sec"${popen1?" open":""} ontoggle="popen1=this.open"><summary><b>⚙️ Beállítások és extrák</b> ▾</summary><div style="margin-top:8px">${a}</div></details>`;
 h+=`<details class="sec"${popen2?" open":""} ontoggle="popen2=this.open"><summary><b>💾 Mentés és törlés</b> ▾</summary><div style="margin-top:8px">${backupView()}${dzView()}</div></details>`;
 return h}
 function pinSetup(){return`<h2>Üdv a Segítő Hősökben!</h2><div class="card"><p style="margin-top:0">Szülő, először állíts be egy PIN-kódot. Ezzel hagyod majd jóvá a gyerekek feladatait.</p><input id="p1" type="password" inputmode="numeric" placeholder="Új PIN (legalább 4 számjegy)"><input id="p2" type="password" inputmode="numeric" placeholder="PIN újra" style="margin-top:8px"><button style="margin-top:10px;width:100%" onclick="setpin()">Mentés és indulás</button><p class="mut" style="margin-bottom:0">Jegyezd meg jól, és a gyerekeknek ne mondd el. Az adatok ezen az eszközön tárolódnak, de alább Google- vagy e-mail fiókkal is beléphetsz a felhő-szinkronizáláshoz.</p></div><div class="card" style="margin-top:12px;text-align:center"><div style="font-weight:bold;margin-bottom:4px">☁️ Már van mentett családod másik eszközön?</div><div class="mut" style="font-size:13px;margin-bottom:10px">Lépj be szülőként, és azonnal betöltjük a gyerekeket és a régi PIN-kódodat!</div><label style="display:flex;align-items:flex-start;gap:8px;text-align:left;font-size:12px;color:#475569;margin-bottom:10px;cursor:pointer"><input type="checkbox" id="gdprChk0" style="margin-top:2px" onchange="document.getElementById('gdprChk').checked=this.checked"><span>Kijelentem, hogy elmúltam 16 éves, a gyermek törvényes képviselője vagyok, és az <strong>Adatvédelmi tájékoztató</strong> szerint hozzájárulok a gyermekem becenevének és játékbeli haladásának kezeléséhez (GDPR 8. cikk).</span></label><button onclick="fbGoogle()" style="width:100%;margin-bottom:8px">🔑 Belépés Google-fiókkal</button><details style="text-align:left;font-size:13px"><summary style="cursor:pointer;color:#475569;text-align:center">Vagy belépés e-mail címmel</summary><div style="margin-top:8px;display:flex;flex-direction:column;gap:6px"><input id="fbEm0" type="email" placeholder="Szülő e-mail címe" oninput="document.getElementById('fbEm').value=this.value"><input id="fbPw0" type="password" placeholder="Jelszó" oninput="document.getElementById('fbPw').value=this.value"><button onclick="fbEmail(0)">Belépés</button></div></details></div>`}
-function setpin(){const a=p1.value,b=p2.value;if(!/^\d{4,}$/.test(a)){toast("Legalább 4 számjegy kell");return}if(a!=b){toast("A két PIN nem egyezik");return}S.pin=a;unlocked=false;save();R()}
+function setpin(){const a=p1.value,b=p2.value;if(!/^\d{4,}$/.test(a)){toast("Legalább 4 számjegy kell");return}if(a!=b){toast("A két PIN nem egyezik");return}S.pin=hp(a);unlocked=false;save();R()}
 const dk=t=>new Date(t).toLocaleDateString("sv");
 function wk(t){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toLocaleDateString("sv")}
 const SB={3:30,7:100,14:250,30:600},HWB=300;
@@ -469,6 +470,8 @@ function giftsView(k){const row=(g,i)=>`<div class="card row"><span style="font-
 setInterval(()=>{const now=Date.now();if(tab=="par"&&unlocked&&now-lastAct>18e4){lockParent();R();return}let ex=false;document.querySelectorAll(".cd").forEach(e=>{const l=+e.dataset.end-now;if(l<=0)ex=true;else e.textContent=fmtLeft(l)});if(ex&&!draft)R()},1000);
 let lastTab="home",lastAct=Date.now(),dz=null,popen1=false,popen2=false;
 function saveReminder(){const d=S.lx?Math.floor((Date.now()-S.lx)/864e5):null,warn=d===null||d>7;return`<div class="card row sp"${warn?' style="border-color:var(--acc2)"':""}><span>💾 ${d===null?"Még nem volt fájlmentés":"Utolsó fájlmentés: "+(d?d+" napja":"ma")}</span><button class="alt" onclick="popen2=true;R()">Mentés</button></div>`}
+function hp(p){let h1=0xdeadbeef^7,h2=0x41c6ce57^7;const t="sh|"+p;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return"h:"+(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+function pinOk(v){const g=JSON.parse(localStorage.getItem("shpinlock")||"{}"),now=Date.now();if(g.until&&now<g.until){toast("Túl sok hibás próba. Várj még "+Math.ceil((g.until-now)/1000)+" mp-et.");return false}if(S.pin===hp(v)||S.pin===String(v)){localStorage.removeItem("shpinlock");if(S.pin===String(v)){S.pin=hp(v);save()}return true}const n=(g.n||0)+1,w=n>=10?900:n>=7?300:n>=5?60:n>=3?15:0;localStorage.setItem("shpinlock",JSON.stringify({n,until:w?now+w*1000:0}));toast(w?"Hibás PIN. Várj "+w+" mp-et a következő próbáig.":"Hibás PIN ("+n+". próba)");return false}
 function lockParent(){unlocked=false;rs=null;dz=null;popen1=popen2=false;fbShow()}
 if(document.addEventListener)["pointerdown","keydown","input","touchstart","touchmove","scroll","wheel"].forEach(e=>document.addEventListener(e,()=>{lastAct=Date.now()},true));
 function preBackup(){try{localStorage.setItem(PK,JSON.stringify({d:new Date().toLocaleString("hu-HU"),j:JSON.stringify(exp())}))}catch(e){}}
@@ -476,11 +479,11 @@ function dzView(){let h=`<h3 style="margin-top:14px">⚠️ Veszélyes zóna</h3
 if(dz){const nm=dz.t=="hero"?esc((fk(dz.id)||{}).name):"";h+=`<b>${dz.t=="hero"?`Biztosan törlöd ${esc(nm)} hősét?`:"Biztosan törölsz mindent (alaphelyzet)?"}</b><p class="mut">${dz.t=="hero"?"A hős minden adata (szint, érme, társ, ruha, ajándék) törlődik.":"Minden hős, saját feladat, jutalom, akció és beállítás törlődik, a PIN marad."} Előtte automatikus biztonsági másolat készül, az utolsó művelet a „↩️ Visszaállítás előtti” gombbal visszavonható. Írd be újra a PIN-t:</p><input id="dzp" type="password" inputmode="numeric" autocomplete="one-time-code" name="sh_dzp" placeholder="PIN"><div class="row" style="margin-top:8px"><button onclick="doDz()">Törlés</button><button class="alt" onclick="dz=null;R()">Mégsem</button></div>`}
 else h+=`<p class="mut" style="margin-top:0">Törlés előtt automatikus biztonsági másolat készül.</p><div class="row"><select id="dzk" style="flex:1">${S.kids.map(k=>`<option value="${k.id}">${esc(k.name)}</option>`).join("")}</select><button class="alt" onclick="dz={t:'hero',id:+dzk.value};R()">Hős törlése</button></div><button class="alt" style="margin-top:8px" onclick="dz={t:'all'};R()">Minden törlése (alaphelyzet)</button>`;
 return h+`</div>`}
-function doDz(){if(!dz)return;if(dzp.value!=S.pin){toast("Hibás PIN");return}preBackup();
+function doDz(){if(!dz)return;if(!pinOk(dzp.value))return;preBackup();
 if(dz.t=="hero"){const id=dz.id;S.kids=S.kids.filter(k=>k.id!=id);S.cur=Math.min(S.cur,Math.max(0,S.kids.length-1));S.cq=S.cq.map(q=>q.for?{...q,for:q.for.filter(x=>x!=id)}:q).filter(q=>!q.for||q.for.length);if(S.promo&&S.promo.kids){S.promo.kids=S.promo.kids.filter(x=>x!=id);if(!S.promo.kids.length)S.promo.end=Date.now()}toast("Hős törölve")}
 else{const pin=S.pin;S={kids:[],cur:0,pin};toast("Alaphelyzet visszaállítva")}
 dz=null;if(!S.kids.length){unlocked=false;tab="home"}save();R()}
-const VER="v1.0",FORM="https://forms.gle/xJ4aFpR69yP4xZrL6";
+const VER="v1.1 · 2026.12.21",FORM="https://forms.gle/xJ4aFpR69yP4xZrL6";
 function wkStats(k){const w=wk(Date.now()),it=(k.log||[]).filter(x=>wk(x.t)==w),c={};it.forEach(x=>c[x.s]=(c[x.s]||0)+1);const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];return{it,n:it.length,xp:it.reduce((a,x)=>a+x.x,0),co:it.reduce((a,x)=>a+x.c,0),top}}
 const dayN=t=>new Date(t).toLocaleDateString("hu-HU",{weekday:"short"});
 function logRows(it,max){return it.slice(-max).reverse().map(x=>`<div class="row sp mut" style="margin-top:4px"><span>${x.i} ${esc(x.n)}</span><span>${dayN(x.t)} · +${x.x} XP · 🪙 ${x.c}</span></div>`).join("")}
@@ -536,7 +539,8 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
   </div>
 <div id="fbIn" style="display:none;padding-bottom:85px">
     <div style="font-weight:bold;color:#15803d;margin-bottom:4px">✅ Felhő-szinkronizálás aktív</div>
-    <div id="fbUserMail" class="mut" style="font-size:13px;margin-bottom:10px"></div>
+    <div id="fbUserMail" class="mut" style="font-size:13px;margin-bottom:4px"></div>
+    <div id="fbStat" style="font-size:12px;margin-bottom:10px"></div>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
       <button onclick="fbLogout()" class="alt">Kijelentkezés</button>
       <button onclick="fbDeleteAll()" style="background:#dc2626;color:#fff">🗑️ Fiók és felhőadatok törlése (GDPR)</button>
@@ -594,6 +598,11 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 let unsub = null, remoteLock = false, gotFirst = false, remoteKids = 0;
+function setStat(t, bad){ const e = document.getElementById("fbStat"); if(e){ e.textContent = t; e.style.color = bad ? "#b45309" : "#15803d"; } }
+function hhmm(){ const d = new Date(); return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); }
+function mergeRemote(r){ const c = S.cur || 0; delete r.cur; Object.assign(S, r); S.cur = Math.min(c, Math.max(0, (S.kids || []).length - 1)); }
+window.addEventListener("offline", () => { if(auth.currentUser) setStat("⚠️ Nincs internet. A változások a készüléken vannak, később töltődnek fel.", true); });
+window.addEventListener("online", () => { if(auth.currentUser){ setStat("☁️ Újracsatlakozva…"); fbSync(); } });
 
 function chkGdpr(){
   if(!document.getElementById("gdprChk").checked){
@@ -630,10 +639,11 @@ window.fbSync = async () => {
   if(!(S.kids && S.kids.length) && remoteKids > 0) return;
   try {
     await setDoc(doc(db, "families", auth.currentUser.uid), {
-      data: JSON.stringify(S),
+      data: JSON.stringify({ ...S, cur: undefined }),
       updatedAt: Date.now()
     });
-  } catch(e){ console.error("Szinkron hiba:", e); }
+    setStat("☁️ Szinkronban · " + hhmm());
+  } catch(e){ console.error("Szinkron hiba:", e); setStat("⚠️ Nem sikerült a felhőbe menteni. A változások a készüléken vannak.", true); }
 };
 
 window.fbDeleteAll = async () => {
@@ -654,29 +664,30 @@ onAuthStateChanged(auth, (user) => {
   document.getElementById("fbIn").style.display = user ? "block" : "none";
   if(user){
     document.getElementById("fbUserMail").textContent = "Bejelentkezve: " + (user.email || "Szülői fiók");
+    setStat("☁️ Csatlakozás…");
     const ref = doc(db, "families", user.uid);
     let firstLoad = true;
     unsub = onSnapshot(ref, (snap) => {
-      gotFirst = true;
+      gotFirst = true; setStat("☁️ Szinkronban · " + hhmm());
       if(snap.exists()){
         const remote = JSON.parse(snap.data().data);
         remoteKids = (remote.kids || []).length;
-        if(!(S.kids && S.kids.length) && remoteKids > 0){ firstLoad = false; remoteLock = true; Object.assign(S, remote); localStorage.setItem("sh1", JSON.stringify(S)); R(); remoteLock = false; return; }
+        if(!(S.kids && S.kids.length) && remoteKids > 0){ firstLoad = false; remoteLock = true; mergeRemote(remote); localStorage.setItem("sh1", JSON.stringify(S)); R(); remoteLock = false; return; }
         if(firstLoad && S.kids && S.kids.length > 0 && (S._ts || 0) > (remote._ts || 0)){
           firstLoad = false;
           if(!confirm("Ezen az e-mail címen már van mentett család a felhőben! Felülírod a felhőben lévőt az ezen az eszközön lévő új adatokkal?\n\nOK = Igen, az új adatokat mentse fel\nMégse = Nem, töltse le a felhőben lévő régi családot")){
-            remoteLock = true; Object.assign(S, remote); localStorage.setItem("sh1", JSON.stringify(S)); R(); remoteLock = false; return;
+            remoteLock = true; mergeRemote(remote); localStorage.setItem("sh1", JSON.stringify(S)); R(); remoteLock = false; return;
           }
           fbSync(); return;
         }
         firstLoad = false;
         if((remote._ts || 0) > (S._ts || 0)){
-          remoteLock = true; Object.assign(S, remote); localStorage.setItem("sh1", JSON.stringify(S)); R(); remoteLock = false;
+          remoteLock = true; mergeRemote(remote); localStorage.setItem("sh1", JSON.stringify(S)); R(); remoteLock = false;
         }
       } else if(S.kids && S.kids.length > 0){
         firstLoad = false; fbSync();
       }
-    });
+    }, (err) => { setStat("⚠️ Felhő hiba: " + err.message, true); });
   }
 });
 </script>
