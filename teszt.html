@@ -275,7 +275,7 @@ if(k.only){const V={...VX,kal_h:"14 -3 76 46",cap:"23 8 58 40",flower:"58 22 16 
 return `<svg viewBox="0 0 100 120" width="${w}" height="${w*1.2}" style="flex:none">${wg}${cp}${eq.includes("spider_h")?"":back}${legs}${body}${SL.b}${SL.l}${SL.s}${head}${eq.includes("spider_h")||eq.includes("lov_h")?"":hair}${face}<g ${ink}>${acc}</g>${SL.h}${hnd}</svg>`}
 
 function itemIcon(k,it){return av({...k,eq:[it.id],hand:"",only:it.id},44)}
-const PF={dra:"grayscale(1) brightness(.4)",b0:"hue-rotate(-105deg) saturate(1.6)",b1:"hue-rotate(85deg) brightness(1.15)",b2:"none"},isBaby=id=>/^b[012]$/.test(id||""),bst=(k,id)=>k&&k.bd&&k.bd[id[1]]||1;
+const PF={dra:"hue-rotate(150deg) saturate(1.4)",b0:"hue-rotate(-105deg) saturate(1.6)",b1:"hue-rotate(85deg) brightness(1.15)",b2:"none"},isBaby=id=>/^b[012]$/.test(id||""),bst=(k,id)=>k&&k.bd&&k.bd[id[1]]||1;
 function pe(id,k){const e=PETS.find(x=>x.id==id).e;if(!PF[id])return e;const st=isBaby(id)?bst(k||K(),id):1;return`<span style="display:inline-block;filter:${PF[id]}">${e}</span>${st>1?`<sup style="font-size:.4em">${st>2?"👑":"⭐"}</sup>`:""}`}
 const petXp=k=>!k.pa?0:isBaby(k.pa)?bst(k,k.pa)+1:Math.min(5,plv(k.px[k.pa])-1);
 function petImg(id,l,w){return`<span style="font-size:${w*.85}px;line-height:1.2">${pe(id)}</span>`}
