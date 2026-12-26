@@ -521,9 +521,10 @@ function lockParent(){unlocked=false;rs=null;dz=null;popen1=popen2=false;fbShow(
 if(document.addEventListener)["pointerdown","keydown","input","touchstart","touchmove","scroll","wheel"].forEach(e=>document.addEventListener(e,()=>{lastAct=Date.now()},true));
 function preBackup(){try{localStorage.setItem(PK,JSON.stringify({d:new Date().toLocaleString("hu-HU"),j:JSON.stringify(exp())}))}catch(e){}}
 function dzView(){let h=`<h3 style="margin-top:14px">⚠️ Veszélyes zóna</h3><div class="card" style="border-color:var(--acc2)">`;
-if(dz){const nm=dz.t=="hero"?esc((fk(dz.id)||{}).name):"";h+=`<b>${dz.t=="hero"?`Biztosan törlöd ${esc(nm)} hősét?`:"Biztosan törölsz mindent (alaphelyzet)?"}</b><p class="mut">${dz.t=="hero"?"A hős minden adata (szint, érme, társ, ruha, ajándék) törlődik.":"Minden hős, saját feladat, jutalom, akció és beállítás törlődik, a PIN is törlődik, és kijelentkezel."} Előtte automatikus biztonsági másolat készül, az utolsó művelet a „↩️ Visszaállítás előtti” gombbal visszavonható. Írd be újra a PIN-t:</p><input id="dzp" type="password" inputmode="numeric" autocomplete="one-time-code" name="sh_dzp" placeholder="PIN"><div class="row" style="margin-top:8px"><button onclick="doDz()">Törlés</button><button class="alt" onclick="dz=null;R()">Mégsem</button></div>`}
-else h+=`<p class="mut" style="margin-top:0">Törlés előtt automatikus biztonsági másolat készül.</p><div class="row"><select id="dzk" style="flex:1">${S.kids.map(k=>`<option value="${k.id}">${esc(k.name)}</option>`).join("")}</select><button class="alt" onclick="dz={t:'hero',id:+dzk.value};R()">Hős törlése</button></div><button class="alt" style="margin-top:8px" onclick="dz={t:'all'};R()">Minden törlése (alaphelyzet)</button>`;
+if(dz){const nm=dz.t=="hero"?esc((fk(dz.id)||{}).name):"";h+=`<b>${dz.t=="hero"?`Biztosan törlöd ${esc(nm)} hősét?`:"Biztosan törölsz mindent (alaphelyzet)?"}</b><p class="mut">${dz.t=="hero"?"A hős minden adata (szint, érme, társ, ruha, ajándék) törlődik.":"Minden hős, saját feladat, jutalom, akció és beállítás törlődik, a PIN is törlődik, és kijelentkezel. A felhőbe mentett adatok megmaradnak."} Előtte automatikus biztonsági másolat készül, az utolsó művelet a „↩️ Visszaállítás előtti” gombbal visszavonható. Írd be újra a PIN-t:</p><input id="dzp" type="password" inputmode="numeric" autocomplete="one-time-code" name="sh_dzp" placeholder="PIN"><div class="row" style="margin-top:8px"><button onclick="doDz()">Törlés</button><button class="alt" onclick="dz=null;R()">Mégsem</button></div>`}
+else h+=`<p class="mut" style="margin-top:0">Törlés előtt automatikus biztonsági másolat készül.</p><div class="row"><select id="dzk" style="flex:1">${S.kids.map(k=>`<option value="${k.id}">${esc(k.name)}</option>`).join("")}</select><button class="alt" onclick="dz={t:'hero',id:+dzk.value};R()">Hős törlése</button></div><button class="alt" style="margin-top:8px" onclick="dz={t:'all'};R()">Alaphelyzet ezen a telefonon</button>`;
 return h+`</div>`}
+function wipeAll(){S={kids:[],cur:0};save();try{for(const x of [PK,BK,"shpinlock","sh1"])localStorage.removeItem(x)}catch(e){}}
 function doDz(){if(!dz)return;if(!pinOk(dzp.value))return;preBackup();
 if(dz.t=="hero"){const id=dz.id;S.kids=S.kids.filter(k=>k.id!=id);S.cur=Math.min(S.cur,Math.max(0,S.kids.length-1));S.cq=S.cq.map(q=>q.for?{...q,for:q.for.filter(x=>x!=id)}:q).filter(q=>!q.for||q.for.length);if(S.promo&&S.promo.kids){S.promo.kids=S.promo.kids.filter(x=>x!=id);if(!S.promo.kids.length)S.promo.end=Date.now()}toast("Hős törölve")}
 else{if(window.fbLogout)window.fbLogout();S={kids:[],cur:0};window.ws=0;toast("Alaphelyzet visszaállítva")}
@@ -588,7 +589,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
     <div id="fbStat" style="font-size:12px;margin-bottom:10px"></div>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
       <button onclick="fbLogout()" class="alt">Kijelentkezés</button>
-      <button onclick="fbDeleteAll()" style="background:#dc2626;color:#fff">🗑️ Fiók és felhőadatok törlése (GDPR)</button>
+      <button onclick="fbDeleteAll()" style="background:#dc2626;color:#fff">🗑️ Fiók végleges törlése</button>
     </div>
   </div>
 </div>
@@ -612,7 +613,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
     <p><strong>2. Kezelt adatok és adatminimalizálás:</strong> A Segítő Hősök nem kér be és nem tárol gyermekekről teljes nevet, születési dátumot, lakcímet vagy fényképet. Alapértelmezés szerint minden adat (keresztnév/becenév, feladatok, pontok, szülői PIN) kizárólag a felhasználó saját készülékén (<em>localStorage</em>) tárolódik.</p>
     <p><strong>3. Opcionális felhő-szinkronizálás:</strong> Amennyiben a szülő belép Google-fiókjával vagy e-mail címével, a szülő e-mail címét és a családi játékállást az eszközök közötti szinkronizálás céljából titkosított, európai uniós szerveren (Google Firebase – Frankfurt, <code>europe-west3</code>) tároljuk. Az adatokat harmadik félnek reklámcélra soha nem adjuk át.</p>
     <p><strong>4. Szülői hozzájárulás (GDPR 8. cikk):</strong> A 16 év alatti gyermekek adatait kizárólag a szülő (törvényes képviselő) önkéntes, előzetes hozzájárulásával kezeljük.</p>
-    <p><strong>5. Adatok módosítása és azonnali törlése:</strong> A szülő a Szülői fülön bármikor módosíthatja az adatokat, vagy a <strong>„Fiók és felhőadatok törlése (GDPR)”</strong> gombbal azonnal és véglegesen törölheti a teljes családi fiókot és minden mentett adatot a szerverről. Jogorvoslatért a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH, ugyfelszolgalat@naih.hu) fordulhat.</p>
+    <p><strong>5. Adatok módosítása és azonnali törlése:</strong> A szülő a Szülői fülön bármikor módosíthatja az adatokat, vagy a <strong>„Fiók végleges törlése”</strong> gombbal azonnal és véglegesen törölheti a teljes családi fiókot és minden mentett adatot a szerverről. Jogorvoslatért a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH, ugyfelszolgalat@naih.hu) fordulhat.</p>
   </div>
 </div>
 
@@ -692,14 +693,20 @@ window.fbSync = async () => {
 };
 
 window.fbDeleteAll = async () => {
-  if(!auth.currentUser) return;
-  if(!confirm("Biztosan véglegesen törlöd a szülői fiókot és az összes gyermeki adatot a szerverről? Ez nem vonható vissza!")) return;
+  const u = auth.currentUser;
+  if(!u) return;
+  const relog = "Biztonsági okból előbb jelentkezz ki, lépj be újra, és utána indítsd a törlést. Most semmi nem törlődött.";
+  if(Date.now() - new Date(u.metadata.lastSignInTime).getTime() > 4*60*1000){ alert(relog); return; }
+  if(!confirm("VÉGLEGES TÖRLÉS: a szülői fiók, az e-mail cím, a felhőbe mentett adatok és a telefon adatai is törlődnek. Más eszközön sem lehet visszaállítani. Ez nem vonható vissza! Törlöd?")) return;
+  if(unsub){ unsub(); unsub = null; }
+  gotFirst = false;
   try {
-    const u = auth.currentUser;
     await deleteDoc(doc(db, "families", u.uid));
     await deleteUser(u);
-    alert("A fiókod és minden adatod véglegesen törölve lett a szerverről.");
-  } catch(e){ alert("A törléshez biztonsági okból kérjük, jelentkezz ki, majd lépj be újra, és kattints a törlésre!"); }
+  } catch(e){ console.error(e); alert("A törlés nem sikerült teljesen. Jelentkezz ki, lépj be újra, és indítsd el még egyszer."); return; }
+  wipeAll();
+  alert("A fiókod és minden adatod véglegesen törölve lett.");
+  location.reload();
 };
 
 onAuthStateChanged(auth, (user) => {
