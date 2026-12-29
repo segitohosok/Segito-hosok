@@ -229,7 +229,7 @@ function buySet(sid){const k=K(),S=SETS.find(x=>x.id==sid),miss=S.ids.filter(id=
 const HC=["#3b2a20","#8a5a2b","#e2b34a","#d9482b","#7b5cd6","#111111","#b8c0c8","#f3e3a0","#ff8fc4","#3d7be0","#39c9c0","#3fa34d"],SKN=["#fff0e3","#fbd9bd","#f0b98d","#c68a5c","#8a5a3b","#5b3a29"],CL=["#e8573c","#2e9e6b","#3d7be0","#f2a900","#a05bd6","#ff7bb0","#2bb3b3","#ff8a2b","#f4f4f0","#2b2b2b","#7fc4ff","#8c1f3a"];
 let S=load(),tab="home",draft=null,unlocked=false,dur=15,sel=null;
 function load(){try{return JSON.parse(localStorage.getItem("sh1"))||{kids:[],cur:0,pin:null}}catch(e){return{kids:[],cur:0,pin:null}}}
-function save(auto){try{if(!auto)S._ts=Date.now();localStorage.setItem("sh1",JSON.stringify(S));if(!auto&&window.fbSync)fbSync();}catch(e){}}
+function save(auto){try{if(!auto)S._ts=Math.max(Date.now(),(S._ts||0)+1);localStorage.setItem("sh1",JSON.stringify(S));if(!auto&&window.fbSync)fbSync();}catch(e){}}
 const K=()=>S.kids[S.cur];
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MAXL=25,lvl=x=>Math.min(MAXL,1+Math.floor(Math.sqrt((x||0)/25))),need=l=>l*l*25;
@@ -468,7 +468,7 @@ let cn=Math.ceil(p.xp/2)*(isX2(k.pa)?2:1);if(pm&&pm.mode=="coin")cn=Math.round(c
 if(k.pets){
 k.pets.forEach(pid=>{if(pid!==k.pa){cn+=Math.min(5,plv(k.px[pid]||0));}});}
 k.coins+=cn;
-if(k.pa){const pl=plv(k.px[k.pa]);k.px[k.pa]=Math.min((k.px[k.pa]||0)+Math.ceil(p.xp*.4),20*hlv(k)*hlv(k)-1);const nl=plv(k.px[k.pa]);if(nl>pl){k.news.push(`🐾 ${esc(k.pn[k.pa]||"A társad")} szintet lépett: ${nl}. szint! Több bónusz XP jár.`);toast(`🐾 ${esc(k.pn[k.pa]||"A társ")}: ${nl}. szint!`)}}
+if(k.pa){const pl=plv(k.px[k.pa]);k.px[k.pa]=Math.min((k.px[k.pa]||0)+Math.ceil(p.xp*.4),20*hlv(k)*hlv(k)-1);const nl=plv(k.px[k.pa]);if(nl>pl&&!isBaby(k.pa)){k.news.push(`🐾 ${esc(k.pn[k.pa]||"A társad")} szintet lépett: ${nl}. szint! Több bónusz XP jár.`);toast(`🐾 ${esc(k.pn[k.pa]||"A társ")}: ${nl}. szint!`)}}
 const a=lvl(k.xp[p.s]);
 k.news.push(`⭐ +${p.xp} XP és 🪙 +${cn} a(z) „${esc(p.n)}” feladatért!${pm?` 🎉 ${pm.mult}x akció`:""}${tbx?` ${SK[p.s].e} eszközbónusz: +${tbx} XP`:""}${obx?` 🦉 bagoly: +${obx} XP`:""}`);
 if(a>b){const lr=lvlRewards(k,p.s,b,a);k.news.push(`🎉 ${SK[p.s].n}: ${a}. szint!`+(tier(a)>tier(b)?` Új eszköz: <b>${SK[p.s].t[tier(a)]}</b> ${SK[p.s].e}`:"")+lr);toast(`🎉 ${esc(k.name)}: ${SK[p.s].n} ${a}. szint!`)}
@@ -487,7 +487,7 @@ if(w!="rew")return h;h=`<h3 style="margin-top:16px">Jutalmak</h3><p class="mut">
 function adopt(id){const k=K(),p=PETS.find(x=>x.id==id);if(k.coins<p.p||gate(id)>hlv(k))return;const el=document.getElementById("pn");k.coins-=p.p;k.pets.push(id);k.pn[id]=(el&&el.value.trim())||p.n;k.px[id]=0;k.pa=id;save();toast(p.e+" "+esc(k.pn[id])+" mostantól a társad!");R()}
 function act(id){K().pa=id;save();R()}
 function claim(id){const k=K(),r=rw().find(x=>x.id==id);if(!r||k.coins<r.p)return;k.coins-=r.p;k.claims.push({t:Date.now(),n:r.n,e:r.e,p:r.p});save();toast(r.e+" Elküldve a szülőnek: "+esc(r.n));R()}
-function cdone(id,t,y){const k=fk(id),c=k.claims.find(x=>x.t==t);k.claims=k.claims.filter(x=>x.t!=t);if(!y)k.coins+=c.p;save();R()}
+function cdone(id,t,y){const k=fk(id),c=k&&k.claims.find(x=>x.t==t);if(!c)return;k.claims=k.claims.filter(x=>x.t!=t);if(!y)k.coins+=c.p;save();R()}
 function addq(){const n=qn.value.trim();if(!n){toast("Írd be a feladat nevét");return}const s=qs.value,m=qm.value,fo=kidsSel("qk");if(!fo)return;
 const q={id:Date.now(),n,i:SK[s].e,s,x:Math.max(1,+qx.value||10)};if(m=="d")q.d=1;if(m=="w"){q.w=Math.min(7,Math.max(1,+qwn.value||3));q.wb=Math.max(0,+qwb.value||0)}if(qo.checked)q.o=1;if(fo!="all")q.for=fo;S.cq.push(q);save();R()}
 function delq(id){S.cq=S.cq.filter(q=>q.id!=id);save();R()}
@@ -541,7 +541,7 @@ d("🌟 Hős szint és címek","A hős szintje az összes képességed XP-jébő
 function renk(){const k=fk(+rk.value),n=rnm.value.trim();if(!k||!n){toast("Írd be az új nevet");return}k.name=n;save();toast("Név módosítva: "+esc(n));R()}
 function petsView(k){let h=`<h3 style="margin-top:14px">🐾 Kis társaim</h3>`;
 if(!k.pets.length)return h+`<p class="mut">Még nincs társad. Nézz be a boltba!</p>`;
-return h+`<p class="mut">Az aktív társ fejlődik és XP bónuszt ad. A 🐲 Sárkány, 🦄 Unikornis és 🐦‍🔥 Főnix aktívként 2x érmét hoz, a 🦉 Bagoly +20% XP-t a Tanulás feladatokért. A táskában lévő társaid nem fejlődnek tovább, viszont minden jóváhagyott feladatnál bónusz érmét hoznak a szintjük alapján (társonként legfeljebb +5).</p>`+k.pets.map(id=>{const p=PETS.find(x=>x.id==id),l=plv(k.px[id]),a=k.pa==id;return`<div class="card row"><span>${petImg(id,l,54)}</span><div class="g">${pedit==id?`<input id="pne" value="${esc(k.pn[id]||p.n)}" maxlength="16" style="width:150px"> <button onclick="savePet('${id}')">✔</button> <button class="alt" onclick="pedit=null;R()">✕</button>`:`<b>${esc(k.pn[id]||p.n)}${a?" ✔":""}</b> <button class="alt" style="padding:0 6px;font-size:14px" onclick="pedit='${id}';R()">✏️</button>`}<div class="mut">${esc(p.n)} · ${l}. szint · bónusz: +${Math.min(5,l-1)} XP${petTag(id)}${a?"":` (ha melletted van) · 🪙 +${Math.min(5,l)} érme feladatonként a táskában`}</div>${petBar(k,id)}</div><button class="${a?"":"alt"}" ${a?"disabled":""} onclick="act('${id}')">${a?"Veled van":"Mellém hívom"}</button></div>`}).join("")}
+return h+`<p class="mut">Az aktív társ fejlődik és XP bónuszt ad. A 🐲 Sárkány, 🦄 Unikornis és 🐦‍🔥 Főnix aktívként 2x érmét hoz, a 🦉 Bagoly +20% XP-t a Tanulás feladatokért. A táskában lévő társaid nem fejlődnek tovább, viszont minden jóváhagyott feladatnál bónusz érmét hoznak a szintjük alapján (társonként legfeljebb +5).</p>`+k.pets.map(id=>{const p=PETS.find(x=>x.id==id),l=plv(k.px[id]),a=k.pa==id;return`<div class="card row"><span>${petImg(id,l,54)}</span><div class="g">${pedit==id?`<input id="pne" value="${esc(k.pn[id]||p.n)}" maxlength="16" style="width:150px"> <button onclick="savePet('${id}')">✔</button> <button class="alt" onclick="pedit=null;R()">✕</button>`:`<b>${esc(k.pn[id]||p.n)}${a?" ✔":""}</b> <button class="alt" style="padding:0 6px;font-size:14px" onclick="pedit='${id}';R()">✏️</button>`}<div class="mut">${esc(p.n)} · ${isBaby(id)?`${bst(k,id)}. fokozat · bónusz: +${bst(k,id)+1} XP`:`${l}. szint · bónusz: +${Math.min(5,l-1)} XP`}${petTag(id)}${a?"":` (ha melletted van) · 🪙 +${Math.min(5,l)} érme feladatonként a táskában`}</div>${isBaby(id)?"":petBar(k,id)}</div><button class="${a?"":"alt"}" ${a?"disabled":""} onclick="act('${id}')">${a?"Veled van":"Mellém hívom"}</button></div>`}).join("")}
 function editLook(){const k=K();draft=JSON.parse(JSON.stringify({...k,eid:k.id}));R()}
 function saveLook(){const k=K(),d=draft;["g","hs","hc","sk","cl","eq"].forEach(f=>k[f]=d[f]);draft=null;save();toast("Kinézet elmentve");R()}
 const BK="sh1_b",PK="sh1_pre";let rs=null;
@@ -617,7 +617,7 @@ function doDz(){if(!dz)return;if(!pinOk(dzp.value))return;preBackup();
 if(dz.t=="hero"){const id=dz.id;S.kids=S.kids.filter(k=>k.id!=id);S.cur=Math.min(S.cur,Math.max(0,S.kids.length-1));S.cq=S.cq.map(q=>q.for?{...q,for:q.for.filter(x=>x!=id)}:q).filter(q=>!q.for||q.for.length);if(S.promo&&S.promo.kids){S.promo.kids=S.promo.kids.filter(x=>x!=id);if(!S.promo.kids.length)S.promo.end=Date.now()}toast("Hős törölve")}
 else{if(window.fbLogout)window.fbLogout();S={kids:[],cur:0};window.ws=0;toast("Alaphelyzet visszaállítva")}
 dz=null;if(!S.kids.length){unlocked=false;tab="home"}save();R()}
-const VER="v2.7 · 2026.12.29",FORM="https://forms.gle/xJ4aFpR69yP4xZrL6";
+const VER="v2.8 · 2026.12.29",FORM="https://forms.gle/xJ4aFpR69yP4xZrL6";
 function wkStats(k){const w=wk(Date.now()),it=(k.log||[]).filter(x=>wk(x.t)==w),c={};it.forEach(x=>c[x.s]=(c[x.s]||0)+1);const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];return{it,n:it.length,xp:it.reduce((a,x)=>a+x.x,0),co:it.reduce((a,x)=>a+x.c,0),top}}
 const dayN=t=>new Date(t).toLocaleDateString("hu-HU",{weekday:"short"});
 function logRows(it,max){return it.slice(-max).reverse().map(x=>`<div class="row sp mut" style="margin-top:4px"><span>${x.i} ${esc(x.n)}</span><span>${dayN(x.t)} · +${x.x} XP · 🪙 ${x.c}</span></div>`).join("")}
@@ -738,7 +738,7 @@ function setStat(t, bad){ const e = document.getElementById("fbStat"); if(e){ e.
 function hhmm(){ const d = new Date(); return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); }
 function mergeRemote(r){ const c = S.cur || 0; delete r.cur; Object.assign(S, r); S.cur = Math.min(c, Math.max(0, (S.kids || []).length - 1)); }
 window.addEventListener("offline", () => { if(auth.currentUser) setStat("⚠️ Nincs internet. A változások a készüléken vannak, később töltődnek fel.", true); });
-window.addEventListener("online", () => { if(auth.currentUser){ setStat("☁️ Újracsatlakozva…"); fbSync(); } });
+window.addEventListener("online", () => { if(auth.currentUser){ setStat("☁️ Újracsatlakozva…"); if((S._ts || 0) !== getSync()) fbSync(); } });
 
 function chkGdpr(){
   if(!document.getElementById("gdprChk").checked){
@@ -811,7 +811,8 @@ onAuthStateChanged(auth, (user) => {
     setStat("☁️ Csatlakozás…");
     const ref = doc(db, "families", user.uid);
     let firstLoad = true;
-    unsub = onSnapshot(ref, (snap) => {
+    unsub = onSnapshot(ref, { includeMetadataChanges: true }, (snap) => {
+      if(firstLoad && snap.metadata?.fromCache){ setStat("⚠️ Nincs internet. A változások a készüléken vannak, később töltődnek fel.", true); return; }
       gotFirst = true; setStat("☁️ Szinkronban · " + hhmm());
       if(snap.exists()){
         const remote = JSON.parse(snap.data().data);
